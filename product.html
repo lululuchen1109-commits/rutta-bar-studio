@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light">
-<meta name="description" id="metaDesc" content="Rutta Bar - R1 plugs directly into the USB-C port of your Mac. 32 mm anodized aluminum body, dual Ø 0.40 mm microphones, hardware mute switch, no battery."><title>Rutta Bar - R1 | Side-Mounted USB-C Microphone for Mac</title><link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(max-width: 640px)" href="assets/single-front-1200.webp?v=v34-7df49694d4"><link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(min-width: 641px)" href="assets/single-front-2000.webp?v=v34-6953f53567">
+<meta name="description" id="metaDesc" content="Rutta Bar - R1 plugs directly into the USB-C port of your Mac. 32 mm anodized aluminum body, dual Ø 0.40 mm microphones, hardware mute switch, no battery."><title>Rutta Bar - R1 | Side-Mounted USB-C Microphone for Mac</title><link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(max-width: 640px)" href="assets/single-front-1200.webp?v=v35-7df49694d4"><link rel="preload" as="image" fetchpriority="high" type="image/webp" media="(min-width: 641px)" href="assets/single-front-2000.webp?v=v35-6953f53567">
 <style>
-@font-face{font-family:Instrument;src:url('assets/instrument.woff2?v=v34') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:Instrument;src:url('assets/instrument.woff2?v=v35') format('woff2');font-weight:100 900;font-display:swap}
 :root{
   --bg:#ffffff;
   --grey:#f7f8fa;
@@ -26,7 +26,7 @@
   --r-sm:10px;
   --max:1265px;
   --gut:clamp(18px,5.2vw,80px);
-  --sans:Instrument,-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Hiragino Kaku Gothic ProN","Noto Sans JP","Apple SD Gothic Neo","Microsoft YaHei",sans-serif;
+  --sans:Instrument,-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Geeza Pro","PingFang SC","Hiragino Sans GB","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans Arabic","Apple SD Gothic Neo","Microsoft YaHei","Tahoma",sans-serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,monospace;
 }
 *{box-sizing:border-box}
@@ -62,15 +62,23 @@ img{display:block;max-width:100%}
 .nav-early-btn{background:var(--tint);color:var(--teal-dark);border:1px solid #ccebef;font-weight:700;padding:0 12px}
 .nav-early-btn:hover{background:var(--tint-2)}
 
-/* Region / Language Popover Menu */
+/* Region / Language Popover Menu — Universal Dual-Line (Native + English) */
 .lang-wrap{position:relative}
-.lang-caret{font-size:10px;opacity:.7}
-.lang-menu{position:absolute;right:0;top:calc(100% + 8px);width:268px;background:#fff;border:1px solid var(--border);border-radius:var(--r-md);box-shadow:0 16px 40px rgba(8,18,38,.14);padding:6px;z-index:50;display:grid;gap:2px}
+.lang-trigger{height:36px;padding:0 12px 0 14px;border-radius:999px;background:#f1f3f5;color:#111418;font-size:12px;font-weight:700;letter-spacing:.03em;gap:6px}
+.lang-trigger:hover,.lang-trigger[aria-expanded="true"]{background:#e6eaee}
+.lang-chevron{width:14px;height:14px;flex-shrink:0;transition:transform .18s ease}
+.lang-trigger[aria-expanded="true"] .lang-chevron{transform:rotate(180deg)}
+.lang-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(304px,calc(100vw - 24px));max-height:min(580px,78dvh);overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid #e6e8ec;border-radius:16px;box-shadow:0 18px 48px rgba(10,25,51,.14);padding:0;z-index:50;display:flex;flex-direction:column}
+[dir="rtl"] .lang-menu{right:auto;left:0}
 .lang-menu[hidden]{display:none!important}
-.lang-opt{width:100%;text-align:left;padding:9px 12px;border-radius:8px;font-size:13px;font-weight:500;color:#374151;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background .14s,color .14s}
-.lang-opt:hover{background:var(--grey);color:#111827}
-.lang-opt[aria-checked="true"]{background:var(--tint);color:var(--teal-dark);font-weight:700}
-.lang-opt i{font-style:normal;font-size:12px;color:var(--teal-dark)}
+.lang-opt{width:100%;text-align:start;padding:11px 20px;border-radius:0;background:transparent;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .14s}
+.lang-opt:hover{background:#f5f7f9}
+.lang-opt[aria-checked="true"]{background:#eaf7f3}
+.lang-opt-text{display:flex;flex-direction:column;min-width:0}
+.lang-native{font-size:15px;font-weight:700;color:#111418;line-height:1.3}
+.lang-en{font-size:12.5px;font-weight:500;color:#6b7280;line-height:1.35;margin-top:2px}
+.lang-check{width:18px;height:18px;flex-shrink:0;color:#111418;opacity:0}
+.lang-opt[aria-checked="true"] .lang-check{opacity:1}
 
 /* Hero Buy Box — Clean Eyebrow-Free Top, Universal Mac Positioning */
 #gallery{scroll-margin-top:76px}
@@ -115,26 +123,26 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 
 .price-block{margin-top:20px;padding-bottom:18px;border-bottom:1px solid var(--border)}
 .price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.price-main{font-size:34px;line-height:1;font-weight:800;color:var(--teal-dark);letter-spacing:-.02em}
-.price-plan{font-size:24px;line-height:1;font-weight:800;color:#111827;letter-spacing:-.015em}
+.price-main{font-size:34px;line-height:1;font-weight:800;color:var(--teal-dark);letter-spacing:-.02em;unicode-bidi:isolate;direction:ltr}
+.price-plan{font-size:24px;line-height:1;font-weight:800;color:#111827;letter-spacing:-.015em;unicode-bidi:isolate;direction:ltr}
 .price-unit{font-size:13.5px;color:var(--ink2);font-weight:500}
 .price-plus{font-size:18px;font-weight:700;color:#9ca3af;margin:0 2px}
-.price-msrp{font-size:14px;color:#8c939a;text-decoration:line-through;font-weight:500}
+.price-msrp{font-size:14px;color:#8c939a;text-decoration:line-through;font-weight:500;unicode-bidi:isolate;direction:ltr}
 .save-pill{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--teal);color:#fff;font-size:12px;font-weight:700;align-self:center}
 .price-sub{margin:8px 0 0;font-size:13px;color:var(--ink3)}
 .perk-box{margin-top:14px;padding:14px 16px;border-radius:var(--r-md);background:var(--tint);border:1px solid #d5eef1}
 .perk-head{font-size:12.5px;font-weight:800;color:var(--teal-dark);margin-bottom:8px}
 .perk-list{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:13px;line-height:1.55;color:#374151}
-.perk-list li{position:relative;padding-left:14px}
-.perk-list li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
-.perk-list strong{color:#0f172a;font-weight:700;margin-right:5px}
+.perk-list li{position:relative;padding-inline-start:14px}
+.perk-list li::before{content:"";position:absolute;inset-inline-start:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.perk-list strong{color:#0f172a;font-weight:700;margin-inline-end:5px}
 
 .finish-block{padding:18px 0 4px}
 .finish-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;font-size:14px}
 .finish-top h3{margin:0;font-size:14px;font-weight:700;color:#111827}
 .finish-top span{color:var(--teal-dark);font-weight:600}
 .swatch-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.swatch-btn{height:38px;padding:0 13px 0 8px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:#fff;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#374151;transition:border-color .15s,background .15s,color .15s}
+.swatch-btn{height:38px;padding-inline:8px 13px;border-radius:var(--r-sm);border:1.5px solid var(--border);background:#fff;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:#374151;transition:border-color .15s,background .15s,color .15s}
 .swatch-btn:hover{border-color:#9ca3af;color:#111827}
 .swatch-btn[aria-pressed=true]{border-color:var(--teal-strong);background:var(--tint);color:#111827;font-weight:700}
 .swatch-btn i{width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.15);box-shadow:inset 0 1px 2px rgba(255,255,255,.55);display:block;flex-shrink:0}
@@ -174,11 +182,11 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .sticky-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .sticky-left{font-size:13.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sticky-left strong{color:#111827;font-weight:700}
-.sticky-right{display:flex;align-items:center;gap:16px;flex-shrink:0;margin-left:auto}
-.sticky-price-stack{text-align:right;line-height:1.2}
+.sticky-right{display:flex;align-items:center;gap:16px;flex-shrink:0;margin-inline-start:auto}
+.sticky-price-stack{text-align:end;line-height:1.2}
 .sticky-price-stack small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
-.sticky-price-stack .sp-now{font-size:17px;font-weight:800;color:var(--teal-dark)}
-.sticky-price-stack .sp-old{font-size:12.5px;color:#9ca3af;text-decoration:line-through;margin-left:5px}
+.sticky-price-stack .sp-now{font-size:17px;font-weight:800;color:var(--teal-dark);unicode-bidi:isolate;direction:ltr}
+.sticky-price-stack .sp-old{font-size:12.5px;color:#9ca3af;text-decoration:line-through;margin-inline-start:5px;unicode-bidi:isolate;direction:ltr}
 .sticky-cta{height:44px;padding:0 24px;border-radius:var(--r-sm);background:var(--teal);color:#fff;font-size:14.5px;font-weight:700;white-space:nowrap;transition:background .15s}
 .sticky-cta:hover{background:var(--teal-dark)}
 
@@ -190,6 +198,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .foot-cols a:hover{color:#fff}
 .foot-brand-p{margin:10px 0 16px;font-size:13.5px;line-height:1.68;color:#9ca3af;max-width:26em}
 .foot-lang-select{appearance:none;background:#262626;color:#f3f4f6;border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:8px 32px 8px 12px;font:500 13px/1.3 var(--sans);cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#cbd5e1 50%),linear-gradient(135deg,#cbd5e1 50%,transparent 50%);background-position:calc(100% - 16px) 52%,calc(100% - 11px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+[dir="rtl"] .foot-lang-select{padding:8px 12px 8px 32px;background-position:16px 52%,11px 52%}
 .foot-notes{padding:20px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.7;color:#8a8f98}
 .foot-notes p{margin:0 0 5px}
 .foot-notes p:last-child{margin:0}
@@ -197,6 +206,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 
 /* Slide-Over Early-Access Reservation Drawer */
 .bag-dialog{padding:0;border:0;margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-width:100vw;max-height:100dvh;background:#fff;color:var(--ink);box-shadow:-12px 0 40px rgba(0,0,0,.18)}
+[dir="rtl"] .bag-dialog{margin:0 auto 0 0;box-shadow:12px 0 40px rgba(0,0,0,.18)}
 .bag-dialog[open]{display:flex;flex-direction:column}
 .bag-dialog::backdrop{background:rgba(8,18,38,.52);backdrop-filter:blur(4px)}
 .bag-head{padding:18px 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
@@ -245,7 +255,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .fallback img{object-fit:contain;width:85%;max-height:70%;border-radius:12px}
 .fallback p{font-size:13px}
 .fallback[hidden]{display:none}
-.model-finishes{margin-left:auto;display:flex;align-items:center;gap:8px}
+.model-finishes{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
 .photo-notice:not([hidden]){position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:10px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.14);color:#111827;font-size:12px;z-index:2}
 .photo-notice button:not([hidden]){cursor:pointer;color:var(--teal-dark);text-decoration:underline;width:auto;height:auto;padding:4px}
 #rdMountedOpen,#lightArea{background-size:contain;background-repeat:no-repeat;background-position:center}
@@ -266,6 +276,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
   .wordmark{font-size:17px}
   .nav-utils{gap:4px}
   .util-btn{padding:0 7px;height:34px;font-size:12px}
+  .lang-trigger{padding:0 9px 0 11px;height:32px;font-size:11.5px;gap:4px}
   .util-label{display:none}
   .product-intro{padding-top:16px;padding-bottom:44px}
   .stage-badges{left:10px;right:52px;bottom:10px;gap:5px}
@@ -277,7 +288,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
   .sticky-left{display:none}
   .sticky-inner{height:60px}
   .sticky-right{width:100%;justify-content:space-between}
-  .sticky-price-stack{text-align:left}
+  .sticky-price-stack{text-align:start}
   .foot-cols{grid-template-columns:1fr;gap:24px}
   .dialog{width:100vw;height:100dvh;border-radius:0}
   .dialog-foot,.dialog-head{padding:11px 14px}
@@ -316,10 +327,9 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
   <div class="nav-utils">
     <button type="button" class="util-btn" data-open-model aria-label="Open 3D model"><svg aria-hidden="true"><use href="#cube"/></svg><span class="util-label">3D</span></button>
     <div class="lang-wrap">
-      <button type="button" class="util-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Select language">
-        <svg aria-hidden="true"><use href="#globe"/></svg>
-        <span id="langShort">EN</span>
-        <span class="lang-caret" aria-hidden="true">▾</span>
+      <button type="button" class="util-btn lang-trigger" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Select language">
+        <span id="langShort">ENGLISH</span>
+        <svg class="lang-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5 10 12.5 15 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
       <div class="lang-menu" id="langMenu" role="menu" hidden></div>
     </div>
@@ -331,13 +341,13 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 <section id="gallery" class="wrap product-intro">
   <div class="product-grid">
     <div class="gallery-col">
-      <div class="stage" id="galleryStage">
-        <button class="stage-image-btn" id="openPhoto" aria-label="Zoom current product image"><picture><source media="(max-width: 640px)" srcset="assets/single-front-1200.webp?v=v34-7df49694d4"><img id="stageImage" src="assets/single-front-2000.webp?v=v34-6953f53567" fetchpriority="high" alt="Rutta Bar - R1 — Silver front view"></picture></button>
+      <div class="stage" id="galleryStage" dir="ltr">
+        <button class="stage-image-btn" id="openPhoto" aria-label="Zoom current product image"><picture><source media="(max-width: 640px)" srcset="assets/single-front-1200.webp?v=v35-7df49694d4"><img id="stageImage" src="assets/single-front-2000.webp?v=v35-6953f53567" fetchpriority="high" alt="Rutta Bar - R1 — Silver front view"></picture></button>
         <span class="photo-no" id="imageCount">01 / 06</span>
         <div class="stage-badges" id="stagePills" aria-hidden="true">
-          <span>5.5 mm profile</span>
-          <span>Dual Ø 0.40 mm mics</span>
-          <span>Hardware mute</span>
+          <span dir="auto">5.5 mm profile</span>
+          <span dir="auto">Dual Ø 0.40 mm mics</span>
+          <span dir="auto">Hardware mute</span>
         </div>
         <button class="stage-arrow" id="prevPhoto" aria-label="Previous photo" data-icon="prev"></button>
         <button class="stage-arrow" id="nextPhoto" aria-label="Next photo" data-icon="next"></button>
@@ -439,7 +449,7 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .hd-media-box img{width:100%;height:100%;object-fit:cover;display:block}
 
 .how-steps{margin-top:26px;display:grid;gap:18px}
-.how-step{width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-md);display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;transition:background .16s}
+.how-step{width:100%;text-align:start;padding:12px 14px;border-radius:var(--r-md);display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start;transition:background .16s}
 .how-step:hover{background:var(--grey)}
 .how-num{width:34px;height:34px;border-radius:50%;background:#e5e7eb;color:#6b7280;display:inline-flex;align-items:center;justify-content:center;font:700 14px/1 var(--sans);font-variant-numeric:tabular-nums;margin:0;padding:0;flex-shrink:0;transition:background .16s,color .16s}
 .how-step strong{display:block;font-size:15.5px;font-weight:700;color:#9ca3af;line-height:1.35;transition:color .16s}
@@ -460,10 +470,10 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 /* 3. HOW IT COMPARES — Clean Editorial Comparison Sheet */
 .cmp-head{max-width:680px;margin-bottom:clamp(26px,3.4vw,38px)}
 .cmp-scroll{background:#fff;border:1px solid var(--border);border-radius:var(--r-lg);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.cmp-table{width:100%;min-width:760px;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.55}
+.cmp-table{width:100%;min-width:760px;border-collapse:collapse;text-align:start;font-size:14px;line-height:1.55}
 .cmp-table th,.cmp-table td{padding:18px 20px;vertical-align:middle}
 .cmp-table thead th{padding-top:22px;padding-bottom:20px;border-bottom:1px solid var(--border);font-size:14px;font-weight:700;color:#111827;vertical-align:bottom}
-.cmp-table thead th:first-child,.cmp-table tbody th{width:16%;padding-left:26px;color:var(--ink3);font-weight:600;font-size:13px}
+.cmp-table thead th:first-child,.cmp-table tbody th{width:16%;padding-inline-start:26px;color:var(--ink3);font-weight:600;font-size:13px}
 .cmp-table thead th:not(:first-child):not(.is-r1),.cmp-table tbody td:not(.is-r1){width:18.5%;color:var(--ink2);font-weight:400}
 .cmp-table tbody tr{border-top:1px solid #eef0f3}
 .cmp-table tbody tr:first-child{border-top:0}
@@ -486,14 +496,14 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .rd-mounted-top h3{font-size:clamp(22px,2.2vw,28px)}
 .rd-mounted-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .rd-mounted-label{font-size:13.5px;color:var(--ink2)}
-.rd-mounted-label strong{color:var(--teal-dark);font-weight:700;margin-left:5px}
+.rd-mounted-label strong{color:var(--teal-dark);font-weight:700;margin-inline-start:5px}
 .rd-mounted-stage{position:relative;background:var(--stage);border-radius:var(--r-lg);overflow:hidden;aspect-ratio:2000/1333}
 .rd-mounted-stage button{display:block;width:100%;height:100%;padding:0;cursor:zoom-in}
 .rd-mounted-stage img{display:block;width:100%;height:100%;object-fit:contain}
-.rd-mounted-count{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font:600 11px/1 var(--mono);color:#1f2937;pointer-events:none}
+.rd-mounted-count{position:absolute;right:16px;top:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;padding:6px 12px;font:600 11px/1 var(--mono);color:#1f2937;pointer-events:none;unicode-bidi:isolate;direction:ltr}
 .rd-mounted-controls{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
 .rd-mounted-title{font-size:14.5px;font-weight:700;color:#111827}
-.rd-mounted-caption{font-size:13.5px;color:var(--ink2);margin-left:10px}
+.rd-mounted-caption{font-size:13.5px;color:var(--ink2);margin-inline-start:10px}
 .rd-mounted-buttons{display:flex;gap:8px}
 .rd-mounted-buttons button{width:36px;height:36px;border-radius:50%;background:var(--grey);border:1px solid var(--border);font-size:18px;line-height:1;color:#111827;display:grid;place-items:center;transition:border-color .15s,background .15s}
 .rd-mounted-buttons button:hover{border-color:var(--teal-strong);background:var(--tint)}
@@ -509,8 +519,8 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .rd-micro-photo{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--stage)}
 .rd-micro-photo img{width:100%;height:auto;display:block}
 .rd-micro figcaption{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--ink2);font-size:13px}
-.rd-micro figcaption b{color:#111827;font:700 12px var(--mono);margin-right:4px}
-.rd-micro figcaption button{margin-left:auto;color:var(--teal-dark);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #ccebef}
+.rd-micro figcaption b{color:#111827;font:700 12px var(--mono);margin-inline-end:4px}
+.rd-micro figcaption button{margin-inline-start:auto;color:var(--teal-dark);font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #ccebef}
 .rd-micro figcaption button:hover{background:var(--tint-2)}
 .rd-pins{position:absolute;inset:0;pointer-events:none}
 .rd-marker{position:absolute;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal-dark);color:#fff;font:700 11px var(--mono);transform:translate(-50%,-100%);box-shadow:0 2px 8px rgba(0,0,0,.22)}
@@ -547,8 +557,8 @@ h1{font-size:clamp(34px,3.2vw,44px);line-height:1.12;font-weight:800;letter-spac
 .chk-ico.no{background:#fee7e7;color:#dc2626}
 .chk-ico.info{background:#eef0f3;color:#4b5563}
 .check-list{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:13.5px;line-height:1.6;color:#374151}
-.check-list li{padding-left:14px;position:relative}
-.check-list li::before{content:"•";position:absolute;left:0;color:#9ca3af;font-weight:700}
+.check-list li{padding-inline-start:14px;position:relative}
+.check-list li::before{content:"•";position:absolute;inset-inline-start:0;color:#9ca3af;font-weight:700}
 
 /* 8. TECH SPECS & WHAT'S IN THE BOX */
 .specs-split{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(32px,5vw,68px);align-items:start}
@@ -728,13 +738,13 @@ Video calls, 1-on-1s, and the room.</h2>
             </div>
           </div>
         </div>
-        <figure class="rd-mounted-stage">
+        <figure class="rd-mounted-stage" dir="ltr">
           <button type="button" id="rdMountedOpen" aria-label="Open full-size photo"><img id="rdMountImage" data-asset="closedside" alt="Rutta Bar - R1 on Mac"></button>
           <span class="rd-mounted-count" id="rdMountCount">04 / 06</span>
         </figure>
         <div class="rd-mounted-controls">
           <div><span class="rd-mounted-title" id="rdMountTitle">Closed side</span><span class="rd-mounted-caption" id="rdMountCaption">Flush upper line alongside Thunderbolt and MagSafe 3 ports when closed.</span></div>
-          <div class="rd-mounted-buttons"><button id="rdMountPrev" type="button" aria-label="Previous">‹</button><button id="rdMountNext" type="button" aria-label="Next">›</button></div>
+          <div class="rd-mounted-buttons" dir="ltr"><button id="rdMountPrev" type="button" aria-label="Previous">‹</button><button id="rdMountNext" type="button" aria-label="Next">›</button></div>
         </div>
         <div class="rd-mounted-thumbs" id="rdMountThumbs" role="group" aria-label="Select angle"></div>
       </div>
@@ -753,7 +763,7 @@ Video calls, 1-on-1s, and the room.</h2>
         </div>
       </div>
       <figure class="rd-micro">
-        <div class="rd-micro-photo">
+        <div class="rd-micro-photo" dir="ltr">
           <img data-asset="acoustic" width="2400" height="960" alt="Dual Ø 0.40 mm microphone pinholes on Rutta Bar - R1" decoding="async">
           <div class="rd-pins" aria-hidden="true"><span class="rd-marker mark-end">A</span><span class="rd-marker mark-side">B</span></div>
         </div>
@@ -815,7 +825,7 @@ Video calls, 1-on-1s, and the room.</h2>
 .dim-panel svg .dim-axis{fill:none;stroke:#7c8d83;stroke-width:.85;stroke-dasharray:4 4}
 .dim-panel .dim-info{color:var(--ink2);font-size:13.5px;line-height:1.65}
 .dim-choice{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 12px;color:var(--ink2);font-size:13px}
-.dim-choice span{font-weight:600;color:#111827;margin-right:4px}
+.dim-choice span{font-weight:600;color:#111827;margin-inline-end:4px}
 .dim-choice button{font:600 12.5px/1 var(--mono);border-radius:8px;padding:9px 14px;min-height:36px;color:#374151;background:#fff;border:1.5px solid var(--border-strong);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
 .dim-choice button:hover{border-color:var(--teal-strong);color:var(--teal-dark)}
 .dim-choice button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -838,7 +848,7 @@ Video calls, 1-on-1s, and the room.</h2>
           <span class="dim-scale" id="dimLeftScale">Top &amp; side at 1:1 scale</span>
         </div>
         <div class="dim-canvas">
-        <svg viewBox="0 0 486 304" role="img" aria-labelledby="dim-shape-title">
+        <svg dir="ltr" viewBox="0 0 486 304" role="img" aria-labelledby="dim-shape-title">
           <title id="dim-shape-title">Rutta Bar - R1 dimensions in millimeters</title>
           <defs><linearGradient id="dim-metal" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#eeefed"/><stop offset=".2" stop-color="#dce0db"/><stop offset="1" stop-color="#cdd4ce"/></linearGradient></defs>
           <text id="svgTopLabel" x="7" y="22">Top</text>
@@ -887,7 +897,7 @@ Video calls, 1-on-1s, and the room.</h2>
           <span class="dim-scale" id="dimRightScale">13.08 mm port pitch reference</span>
         </div>
         <div class="dim-canvas">
-        <svg id="dim-fit-svg" viewBox="0 0 472 247" role="img" aria-labelledby="dim-fit-title">
+        <svg id="dim-fit-svg" dir="ltr" viewBox="0 0 472 247" role="img" aria-labelledby="dim-fit-title">
           <title id="dim-fit-title">Adjacent USB-C port clearance</title>
           <text id="svgMountedLabel" x="7" y="23">Side fit</text>
           <path d="M9 65h454v62H9z" fill="#e1e5e0"/><path d="M9 66h454m-454 60h454" stroke="#a6b2a8"/>
@@ -1148,53 +1158,62 @@ Clearer calls, simpler mute.</h2>
 <dialog id="photoDialog" class="dialog" aria-labelledby="photoTitle"><div class="dialog-head"><div><div class="small" id="lightAlbum">Gallery</div><h2 id="photoTitle">Front</h2></div><button class="icon-btn" data-icon="close" data-close aria-label="Close"></button></div><div id="lightArea" class="dialog-body" style="touch-action:none"><img id="lightImage" alt=""></div><div class="dialog-foot"><div class="toolbar"><button id="lightPrev" class="icon-btn" data-icon="prev" aria-label="Previous"></button><span id="lightCount" class="mono" style="padding:0 10px;font-size:12px" aria-live="polite"></span><button id="lightNext" class="icon-btn" data-icon="next" aria-label="Next"></button></div><div class="toolbar"><button id="lightZoom" aria-pressed="false">Zoom 2×</button></div></div></dialog>
 <dialog id="modelDialog" class="dialog" aria-labelledby="modelTitle"><div class="dialog-head"><div><div class="small" id="modelFinish">Rutta Bar - R1 · Silver · USB-C Powered</div><h2 id="modelTitle">Interactive 3D Model</h2></div><div class="model-finishes" role="group" aria-label="3D model finish"><button type="button" class="swatch-circle" data-finish="silver" title="Silver" aria-label="Silver" aria-pressed="true"><i class="tone-silver" aria-hidden="true"></i></button><button type="button" class="swatch-circle" data-finish="sky" title="Sky Blue" aria-label="Sky Blue" aria-pressed="false"><i class="tone-sky" aria-hidden="true"></i></button><button type="button" class="swatch-circle" data-finish="starlight" title="Starlight" aria-label="Starlight" aria-pressed="false"><i class="tone-starlight" aria-hidden="true"></i></button><button type="button" class="swatch-circle" data-finish="midnight" title="Midnight" aria-label="Midnight" aria-pressed="false"><i class="tone-midnight" aria-hidden="true"></i></button></div><button class="icon-btn" data-icon="close" data-close aria-label="Close 3D view"></button></div><div class="dialog-body"><canvas id="modelCanvas" tabindex="0" aria-label="Rutta Bar - R1 interactive 3D model"></canvas><span class="instructions" id="modelHint">Drag to rotate · Scroll or pinch to zoom</span><div id="modelFallback" class="fallback" hidden><img data-asset="single-back" alt="Rutta Bar - R1 USB-C plug"><p>3D preview is unavailable in this browser. Browse the gallery for every angle.</p><button class="model-trigger" data-close>Back to gallery</button></div></div>
 <div class="dialog-foot" id="modelTools"><div class="toolbar" id="viewPresets" aria-label="Model views"><button data-view="home" aria-pressed="true">Overview</button><button data-view="front" aria-pressed="false">Switch side</button><button data-view="back" aria-pressed="false">USB-C plug</button><button data-view="top" aria-pressed="false">Top view</button></div><div class="toolbar"><button class="icon-btn" id="zoomOut" aria-label="Zoom out">−</button><button class="icon-btn" id="zoomIn" aria-label="Zoom in">＋</button><button id="resetModel">Reset</button></div><div class="toolbar" aria-label="Simulated state"><button id="stateOn" aria-pressed="true">Ready</button><button id="stateVoice" aria-pressed="false">Sending audio</button><button id="stateOff" aria-pressed="false">Muted</button></div></div></dialog>
-<script>window.RUTTA_PINS={"openwide": [18.999712560239907, 76.82503350692289], "overhead": [11.74297779956039, 28.79602758489299]};window.RUTTA_ASSETS=Object.fromEntries(Object.entries({"single-front":"assets/single-front.jpg?v=v34-b72e5c78f6","single-back":"assets/single-back.jpg?v=v34","single-top":"assets/single-top.jpg?v=v34","single-bottom":"assets/single-bottom.jpg?v=v34","single-switch":"assets/single-switch.jpg?v=v34","single-usb":"assets/single-usb.jpg?v=v34","openwide":"assets/openwide.jpg?v=v34","overhead":"assets/overhead.jpg?v=v34","openside":"assets/openside.jpg?v=v34","closedside":"assets/closedside.jpg?v=v34","closedoblique":"assets/closedoblique.jpg?v=v34","portmacro":"assets/portmacro.jpg?v=v34","hownotes":"assets/hownotes.jpg?v=v34","single-front@sky":"assets/single-front-sky.jpg?v=v34","single-back@sky":"assets/single-back-sky.jpg?v=v34","single-top@sky":"assets/single-top-sky.jpg?v=v34","single-bottom@sky":"assets/single-bottom-sky.jpg?v=v34","single-switch@sky":"assets/single-switch-sky.jpg?v=v34","single-usb@sky":"assets/single-usb-sky.jpg?v=v34","openwide@sky":"assets/openwide-sky.jpg?v=v34","overhead@sky":"assets/overhead-sky.jpg?v=v34","openside@sky":"assets/openside-sky.jpg?v=v34","closedside@sky":"assets/closedside-sky.jpg?v=v34","closedoblique@sky":"assets/closedoblique-sky.jpg?v=v34","portmacro@sky":"assets/portmacro-sky.jpg?v=v34","hownotes@sky":"assets/hownotes-sky.jpg?v=v34","single-front@starlight":"assets/single-front-starlight.jpg?v=v34","single-back@starlight":"assets/single-back-starlight.jpg?v=v34","single-top@starlight":"assets/single-top-starlight.jpg?v=v34","single-bottom@starlight":"assets/single-bottom-starlight.jpg?v=v34","single-switch@starlight":"assets/single-switch-starlight.jpg?v=v34","single-usb@starlight":"assets/single-usb-starlight.jpg?v=v34","openwide@starlight":"assets/openwide-starlight.jpg?v=v34","overhead@starlight":"assets/overhead-starlight.jpg?v=v34","openside@starlight":"assets/openside-starlight.jpg?v=v34","closedside@starlight":"assets/closedside-starlight.jpg?v=v34","closedoblique@starlight":"assets/closedoblique-starlight.jpg?v=v34","portmacro@starlight":"assets/portmacro-starlight.jpg?v=v34","hownotes@starlight":"assets/hownotes-starlight.jpg?v=v34","single-front@midnight":"assets/single-front-midnight.jpg?v=v34","single-back@midnight":"assets/single-back-midnight.jpg?v=v34","single-top@midnight":"assets/single-top-midnight.jpg?v=v34","single-bottom@midnight":"assets/single-bottom-midnight.jpg?v=v34","single-switch@midnight":"assets/single-switch-midnight.jpg?v=v34","single-usb@midnight":"assets/single-usb-midnight.jpg?v=v34","openwide@midnight":"assets/openwide-midnight.jpg?v=v34","overhead@midnight":"assets/overhead-midnight.jpg?v=v34","openside@midnight":"assets/openside-midnight.jpg?v=v34","closedside@midnight":"assets/closedside-midnight.jpg?v=v34","closedoblique@midnight":"assets/closedoblique-midnight.jpg?v=v34","portmacro@midnight":"assets/portmacro-midnight.jpg?v=v34","hownotes@midnight":"assets/hownotes-midnight.jpg?v=v34","mute":"assets/mute-3a1fba67d2.webp?v=v34","active":"assets/active-710d528987.webp?v=v34","voice":"assets/voice-bca24076e2.webp?v=v34","acoustic":"assets/acoustic.webp?v=v34","breath":"assets/breath-a6f7ba1a6c.png?v=v34"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_THUMBS=Object.fromEntries(Object.entries({"single-front":"assets/thumb-single-front.jpg?v=v34-6340da5259","single-back":"assets/thumb-single-back.jpg?v=v34","single-top":"assets/thumb-single-top.jpg?v=v34","single-bottom":"assets/thumb-single-bottom.jpg?v=v34","single-switch":"assets/thumb-single-switch.jpg?v=v34","single-usb":"assets/thumb-single-usb.jpg?v=v34","openwide":"assets/thumb-openwide.jpg?v=v34","overhead":"assets/thumb-overhead.jpg?v=v34","openside":"assets/thumb-openside.jpg?v=v34","closedside":"assets/thumb-closedside.jpg?v=v34","closedoblique":"assets/thumb-closedoblique.jpg?v=v34","portmacro":"assets/thumb-portmacro.jpg?v=v34","hownotes":"assets/thumb-hownotes.jpg?v=v34","single-front@sky":"assets/thumb-single-front-sky.jpg?v=v34","single-back@sky":"assets/thumb-single-back-sky.jpg?v=v34","single-top@sky":"assets/thumb-single-top-sky.jpg?v=v34","single-bottom@sky":"assets/thumb-single-bottom-sky.jpg?v=v34","single-switch@sky":"assets/thumb-single-switch-sky.jpg?v=v34","single-usb@sky":"assets/thumb-single-usb-sky.jpg?v=v34","openwide@sky":"assets/thumb-openwide-sky.jpg?v=v34","overhead@sky":"assets/thumb-overhead-sky.jpg?v=v34","openside@sky":"assets/thumb-openside-sky.jpg?v=v34","closedside@sky":"assets/thumb-closedside-sky.jpg?v=v34","closedoblique@sky":"assets/thumb-closedoblique-sky.jpg?v=v34","portmacro@sky":"assets/thumb-portmacro-sky.jpg?v=v34","hownotes@sky":"assets/thumb-hownotes-sky.jpg?v=v34","single-front@starlight":"assets/thumb-single-front-starlight.jpg?v=v34","single-back@starlight":"assets/thumb-single-back-starlight.jpg?v=v34","single-top@starlight":"assets/thumb-single-top-starlight.jpg?v=v34","single-bottom@starlight":"assets/thumb-single-bottom-starlight.jpg?v=v34","single-switch@starlight":"assets/thumb-single-switch-starlight.jpg?v=v34","single-usb@starlight":"assets/thumb-single-usb-starlight.jpg?v=v34","openwide@starlight":"assets/thumb-openwide-starlight.jpg?v=v34","overhead@starlight":"assets/thumb-overhead-starlight.jpg?v=v34","openside@starlight":"assets/thumb-openside-starlight.jpg?v=v34","closedside@starlight":"assets/thumb-closedside-starlight.jpg?v=v34","closedoblique@starlight":"assets/thumb-closedoblique-starlight.jpg?v=v34","portmacro@starlight":"assets/thumb-portmacro-starlight.jpg?v=v34","hownotes@starlight":"assets/thumb-hownotes-starlight.jpg?v=v34","single-front@midnight":"assets/thumb-single-front-midnight.jpg?v=v34","single-back@midnight":"assets/thumb-single-back-midnight.jpg?v=v34","single-top@midnight":"assets/thumb-single-top-midnight.jpg?v=v34","single-bottom@midnight":"assets/thumb-single-bottom-midnight.jpg?v=v34","single-switch@midnight":"assets/thumb-single-switch-midnight.jpg?v=v34","single-usb@midnight":"assets/thumb-single-usb-midnight.jpg?v=v34","openwide@midnight":"assets/thumb-openwide-midnight.jpg?v=v34","overhead@midnight":"assets/thumb-overhead-midnight.jpg?v=v34","openside@midnight":"assets/thumb-openside-midnight.jpg?v=v34","closedside@midnight":"assets/thumb-closedside-midnight.jpg?v=v34","closedoblique@midnight":"assets/thumb-closedoblique-midnight.jpg?v=v34","portmacro@midnight":"assets/thumb-portmacro-midnight.jpg?v=v34","hownotes@midnight":"assets/thumb-hownotes-midnight.jpg?v=v34"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_MOBILE=Object.fromEntries(Object.entries({"single-front":"assets/single-front-1200.webp?v=v34-7df49694d4","single-back":"assets/single-back-1200.webp?v=v34","single-top":"assets/single-top-1200.webp?v=v34","single-bottom":"assets/single-bottom-1200.webp?v=v34","single-switch":"assets/single-switch-1200.webp?v=v34","single-usb":"assets/single-usb-1200.webp?v=v34","openwide":"assets/openwide-1200.webp?v=v34","overhead":"assets/overhead-1200.webp?v=v34","openside":"assets/openside-1200.webp?v=v34","closedside":"assets/closedside-1200.webp?v=v34","closedoblique":"assets/closedoblique-1200.webp?v=v34","portmacro":"assets/portmacro-1200.webp?v=v34","hownotes":"assets/hownotes-1200.webp?v=v34","single-front@sky":"assets/single-front-sky-1200.webp?v=v34","single-back@sky":"assets/single-back-sky-1200.webp?v=v34","single-top@sky":"assets/single-top-sky-1200.webp?v=v34","single-bottom@sky":"assets/single-bottom-sky-1200.webp?v=v34","single-switch@sky":"assets/single-switch-sky-1200.webp?v=v34","single-usb@sky":"assets/single-usb-sky-1200.webp?v=v34","openwide@sky":"assets/openwide-sky-1200.webp?v=v34","overhead@sky":"assets/overhead-sky-1200.webp?v=v34","openside@sky":"assets/openside-sky-1200.webp?v=v34","closedside@sky":"assets/closedside-sky-1200.webp?v=v34","closedoblique@sky":"assets/closedoblique-sky-1200.webp?v=v34","portmacro@sky":"assets/portmacro-sky-1200.webp?v=v34","hownotes@sky":"assets/hownotes-sky-1200.webp?v=v34","single-front@starlight":"assets/single-front-starlight-1200.webp?v=v34","single-back@starlight":"assets/single-back-starlight-1200.webp?v=v34","single-top@starlight":"assets/single-top-starlight-1200.webp?v=v34","single-bottom@starlight":"assets/single-bottom-starlight-1200.webp?v=v34","single-switch@starlight":"assets/single-switch-starlight-1200.webp?v=v34","single-usb@starlight":"assets/single-usb-starlight-1200.webp?v=v34","openwide@starlight":"assets/openwide-starlight-1200.webp?v=v34","overhead@starlight":"assets/overhead-starlight-1200.webp?v=v34","openside@starlight":"assets/openside-starlight-1200.webp?v=v34","closedside@starlight":"assets/closedside-starlight-1200.webp?v=v34","closedoblique@starlight":"assets/closedoblique-starlight-1200.webp?v=v34","portmacro@starlight":"assets/portmacro-starlight-1200.webp?v=v34","hownotes@starlight":"assets/hownotes-starlight-1200.webp?v=v34","single-front@midnight":"assets/single-front-midnight-1200.webp?v=v34","single-back@midnight":"assets/single-back-midnight-1200.webp?v=v34","single-top@midnight":"assets/single-top-midnight-1200.webp?v=v34","single-bottom@midnight":"assets/single-bottom-midnight-1200.webp?v=v34","single-switch@midnight":"assets/single-switch-midnight-1200.webp?v=v34","single-usb@midnight":"assets/single-usb-midnight-1200.webp?v=v34","openwide@midnight":"assets/openwide-midnight-1200.webp?v=v34","overhead@midnight":"assets/overhead-midnight-1200.webp?v=v34","openside@midnight":"assets/openside-midnight-1200.webp?v=v34","closedside@midnight":"assets/closedside-midnight-1200.webp?v=v34","closedoblique@midnight":"assets/closedoblique-midnight-1200.webp?v=v34","portmacro@midnight":"assets/portmacro-midnight-1200.webp?v=v34","hownotes@midnight":"assets/hownotes-midnight-1200.webp?v=v34","mute":"assets/mute-3a1fba67d2-1200.webp?v=v34","active":"assets/active-710d528987-1200.webp?v=v34","voice":"assets/voice-bca24076e2-1200.webp?v=v34","acoustic":"assets/acoustic-1200.webp?v=v34","breath":"assets/breath-a6f7ba1a6c-1200.webp?v=v34"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_DISPLAY=Object.fromEntries(Object.entries({"single-front":"assets/single-front-2000.webp?v=v34-6953f53567","single-back":"assets/single-back-2000.webp?v=v34","single-top":"assets/single-top-2000.webp?v=v34","single-bottom":"assets/single-bottom-2000.webp?v=v34","single-switch":"assets/single-switch-2000.webp?v=v34","single-usb":"assets/single-usb-2000.webp?v=v34","openwide":"assets/openwide-2000.webp?v=v34","overhead":"assets/overhead-2000.webp?v=v34","openside":"assets/openside-2000.webp?v=v34","closedside":"assets/closedside-2000.webp?v=v34","closedoblique":"assets/closedoblique-2000.webp?v=v34","portmacro":"assets/portmacro-2000.webp?v=v34","hownotes":"assets/hownotes-2000.webp?v=v34","single-front@sky":"assets/single-front-sky-2000.webp?v=v34","single-back@sky":"assets/single-back-sky-2000.webp?v=v34","single-top@sky":"assets/single-top-sky-2000.webp?v=v34","single-bottom@sky":"assets/single-bottom-sky-2000.webp?v=v34","single-switch@sky":"assets/single-switch-sky-2000.webp?v=v34","single-usb@sky":"assets/single-usb-sky-2000.webp?v=v34","openwide@sky":"assets/openwide-sky-2000.webp?v=v34","overhead@sky":"assets/overhead-sky-2000.webp?v=v34","openside@sky":"assets/openside-sky-2000.webp?v=v34","closedside@sky":"assets/closedside-sky-2000.webp?v=v34","closedoblique@sky":"assets/closedoblique-sky-2000.webp?v=v34","portmacro@sky":"assets/portmacro-sky-2000.webp?v=v34","hownotes@sky":"assets/hownotes-sky-2000.webp?v=v34","single-front@starlight":"assets/single-front-starlight-2000.webp?v=v34","single-back@starlight":"assets/single-back-starlight-2000.webp?v=v34","single-top@starlight":"assets/single-top-starlight-2000.webp?v=v34","single-bottom@starlight":"assets/single-bottom-starlight-2000.webp?v=v34","single-switch@starlight":"assets/single-switch-starlight-2000.webp?v=v34","single-usb@starlight":"assets/single-usb-starlight-2000.webp?v=v34","openwide@starlight":"assets/openwide-starlight-2000.webp?v=v34","overhead@starlight":"assets/overhead-starlight-2000.webp?v=v34","openside@starlight":"assets/openside-starlight-2000.webp?v=v34","closedside@starlight":"assets/closedside-starlight-2000.webp?v=v34","closedoblique@starlight":"assets/closedoblique-starlight-2000.webp?v=v34","portmacro@starlight":"assets/portmacro-starlight-2000.webp?v=v34","hownotes@starlight":"assets/hownotes-starlight-2000.webp?v=v34","single-front@midnight":"assets/single-front-midnight-2000.webp?v=v34","single-back@midnight":"assets/single-back-midnight-2000.webp?v=v34","single-top@midnight":"assets/single-top-midnight-2000.webp?v=v34","single-bottom@midnight":"assets/single-bottom-midnight-2000.webp?v=v34","single-switch@midnight":"assets/single-switch-midnight-2000.webp?v=v34","single-usb@midnight":"assets/single-usb-midnight-2000.webp?v=v34","openwide@midnight":"assets/openwide-midnight-2000.webp?v=v34","overhead@midnight":"assets/overhead-midnight-2000.webp?v=v34","openside@midnight":"assets/openside-midnight-2000.webp?v=v34","closedside@midnight":"assets/closedside-midnight-2000.webp?v=v34","closedoblique@midnight":"assets/closedoblique-midnight-2000.webp?v=v34","portmacro@midnight":"assets/portmacro-midnight-2000.webp?v=v34","hownotes@midnight":"assets/hownotes-midnight-2000.webp?v=v34","mute":"assets/mute-3a1fba67d2-2000.webp?v=v34","active":"assets/active-710d528987-2000.webp?v=v34","voice":"assets/voice-bca24076e2-2000.webp?v=v34","acoustic":"assets/acoustic-2000.webp?v=v34","breath":"assets/breath-a6f7ba1a6c-2000.webp?v=v34"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));</script><script>/* Rutta Bar - R1 Global Multi-Region & Multi-Language i18n Storefront Engine */
+<script>window.RUTTA_PINS={"openwide": [18.999712560239907, 76.82503350692289], "overhead": [11.74297779956039, 28.79602758489299]};window.RUTTA_ASSETS=Object.fromEntries(Object.entries({"single-front":"assets/single-front.jpg?v=v35-b72e5c78f6","single-back":"assets/single-back.jpg?v=v35","single-top":"assets/single-top.jpg?v=v35","single-bottom":"assets/single-bottom.jpg?v=v35","single-switch":"assets/single-switch.jpg?v=v35","single-usb":"assets/single-usb.jpg?v=v35","openwide":"assets/openwide.jpg?v=v35","overhead":"assets/overhead.jpg?v=v35","openside":"assets/openside.jpg?v=v35","closedside":"assets/closedside.jpg?v=v35","closedoblique":"assets/closedoblique.jpg?v=v35","portmacro":"assets/portmacro.jpg?v=v35","hownotes":"assets/hownotes.jpg?v=v35","single-front@sky":"assets/single-front-sky.jpg?v=v35","single-back@sky":"assets/single-back-sky.jpg?v=v35","single-top@sky":"assets/single-top-sky.jpg?v=v35","single-bottom@sky":"assets/single-bottom-sky.jpg?v=v35","single-switch@sky":"assets/single-switch-sky.jpg?v=v35","single-usb@sky":"assets/single-usb-sky.jpg?v=v35","openwide@sky":"assets/openwide-sky.jpg?v=v35","overhead@sky":"assets/overhead-sky.jpg?v=v35","openside@sky":"assets/openside-sky.jpg?v=v35","closedside@sky":"assets/closedside-sky.jpg?v=v35","closedoblique@sky":"assets/closedoblique-sky.jpg?v=v35","portmacro@sky":"assets/portmacro-sky.jpg?v=v35","hownotes@sky":"assets/hownotes-sky.jpg?v=v35","single-front@starlight":"assets/single-front-starlight.jpg?v=v35","single-back@starlight":"assets/single-back-starlight.jpg?v=v35","single-top@starlight":"assets/single-top-starlight.jpg?v=v35","single-bottom@starlight":"assets/single-bottom-starlight.jpg?v=v35","single-switch@starlight":"assets/single-switch-starlight.jpg?v=v35","single-usb@starlight":"assets/single-usb-starlight.jpg?v=v35","openwide@starlight":"assets/openwide-starlight.jpg?v=v35","overhead@starlight":"assets/overhead-starlight.jpg?v=v35","openside@starlight":"assets/openside-starlight.jpg?v=v35","closedside@starlight":"assets/closedside-starlight.jpg?v=v35","closedoblique@starlight":"assets/closedoblique-starlight.jpg?v=v35","portmacro@starlight":"assets/portmacro-starlight.jpg?v=v35","hownotes@starlight":"assets/hownotes-starlight.jpg?v=v35","single-front@midnight":"assets/single-front-midnight.jpg?v=v35","single-back@midnight":"assets/single-back-midnight.jpg?v=v35","single-top@midnight":"assets/single-top-midnight.jpg?v=v35","single-bottom@midnight":"assets/single-bottom-midnight.jpg?v=v35","single-switch@midnight":"assets/single-switch-midnight.jpg?v=v35","single-usb@midnight":"assets/single-usb-midnight.jpg?v=v35","openwide@midnight":"assets/openwide-midnight.jpg?v=v35","overhead@midnight":"assets/overhead-midnight.jpg?v=v35","openside@midnight":"assets/openside-midnight.jpg?v=v35","closedside@midnight":"assets/closedside-midnight.jpg?v=v35","closedoblique@midnight":"assets/closedoblique-midnight.jpg?v=v35","portmacro@midnight":"assets/portmacro-midnight.jpg?v=v35","hownotes@midnight":"assets/hownotes-midnight.jpg?v=v35","mute":"assets/mute-3a1fba67d2.webp?v=v35","active":"assets/active-710d528987.webp?v=v35","voice":"assets/voice-bca24076e2.webp?v=v35","acoustic":"assets/acoustic.webp?v=v35","breath":"assets/breath-a6f7ba1a6c.png?v=v35"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_THUMBS=Object.fromEntries(Object.entries({"single-front":"assets/thumb-single-front.jpg?v=v35-6340da5259","single-back":"assets/thumb-single-back.jpg?v=v35","single-top":"assets/thumb-single-top.jpg?v=v35","single-bottom":"assets/thumb-single-bottom.jpg?v=v35","single-switch":"assets/thumb-single-switch.jpg?v=v35","single-usb":"assets/thumb-single-usb.jpg?v=v35","openwide":"assets/thumb-openwide.jpg?v=v35","overhead":"assets/thumb-overhead.jpg?v=v35","openside":"assets/thumb-openside.jpg?v=v35","closedside":"assets/thumb-closedside.jpg?v=v35","closedoblique":"assets/thumb-closedoblique.jpg?v=v35","portmacro":"assets/thumb-portmacro.jpg?v=v35","hownotes":"assets/thumb-hownotes.jpg?v=v35","single-front@sky":"assets/thumb-single-front-sky.jpg?v=v35","single-back@sky":"assets/thumb-single-back-sky.jpg?v=v35","single-top@sky":"assets/thumb-single-top-sky.jpg?v=v35","single-bottom@sky":"assets/thumb-single-bottom-sky.jpg?v=v35","single-switch@sky":"assets/thumb-single-switch-sky.jpg?v=v35","single-usb@sky":"assets/thumb-single-usb-sky.jpg?v=v35","openwide@sky":"assets/thumb-openwide-sky.jpg?v=v35","overhead@sky":"assets/thumb-overhead-sky.jpg?v=v35","openside@sky":"assets/thumb-openside-sky.jpg?v=v35","closedside@sky":"assets/thumb-closedside-sky.jpg?v=v35","closedoblique@sky":"assets/thumb-closedoblique-sky.jpg?v=v35","portmacro@sky":"assets/thumb-portmacro-sky.jpg?v=v35","hownotes@sky":"assets/thumb-hownotes-sky.jpg?v=v35","single-front@starlight":"assets/thumb-single-front-starlight.jpg?v=v35","single-back@starlight":"assets/thumb-single-back-starlight.jpg?v=v35","single-top@starlight":"assets/thumb-single-top-starlight.jpg?v=v35","single-bottom@starlight":"assets/thumb-single-bottom-starlight.jpg?v=v35","single-switch@starlight":"assets/thumb-single-switch-starlight.jpg?v=v35","single-usb@starlight":"assets/thumb-single-usb-starlight.jpg?v=v35","openwide@starlight":"assets/thumb-openwide-starlight.jpg?v=v35","overhead@starlight":"assets/thumb-overhead-starlight.jpg?v=v35","openside@starlight":"assets/thumb-openside-starlight.jpg?v=v35","closedside@starlight":"assets/thumb-closedside-starlight.jpg?v=v35","closedoblique@starlight":"assets/thumb-closedoblique-starlight.jpg?v=v35","portmacro@starlight":"assets/thumb-portmacro-starlight.jpg?v=v35","hownotes@starlight":"assets/thumb-hownotes-starlight.jpg?v=v35","single-front@midnight":"assets/thumb-single-front-midnight.jpg?v=v35","single-back@midnight":"assets/thumb-single-back-midnight.jpg?v=v35","single-top@midnight":"assets/thumb-single-top-midnight.jpg?v=v35","single-bottom@midnight":"assets/thumb-single-bottom-midnight.jpg?v=v35","single-switch@midnight":"assets/thumb-single-switch-midnight.jpg?v=v35","single-usb@midnight":"assets/thumb-single-usb-midnight.jpg?v=v35","openwide@midnight":"assets/thumb-openwide-midnight.jpg?v=v35","overhead@midnight":"assets/thumb-overhead-midnight.jpg?v=v35","openside@midnight":"assets/thumb-openside-midnight.jpg?v=v35","closedside@midnight":"assets/thumb-closedside-midnight.jpg?v=v35","closedoblique@midnight":"assets/thumb-closedoblique-midnight.jpg?v=v35","portmacro@midnight":"assets/thumb-portmacro-midnight.jpg?v=v35","hownotes@midnight":"assets/thumb-hownotes-midnight.jpg?v=v35"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_MOBILE=Object.fromEntries(Object.entries({"single-front":"assets/single-front-1200.webp?v=v35-7df49694d4","single-back":"assets/single-back-1200.webp?v=v35","single-top":"assets/single-top-1200.webp?v=v35","single-bottom":"assets/single-bottom-1200.webp?v=v35","single-switch":"assets/single-switch-1200.webp?v=v35","single-usb":"assets/single-usb-1200.webp?v=v35","openwide":"assets/openwide-1200.webp?v=v35","overhead":"assets/overhead-1200.webp?v=v35","openside":"assets/openside-1200.webp?v=v35","closedside":"assets/closedside-1200.webp?v=v35","closedoblique":"assets/closedoblique-1200.webp?v=v35","portmacro":"assets/portmacro-1200.webp?v=v35","hownotes":"assets/hownotes-1200.webp?v=v35","single-front@sky":"assets/single-front-sky-1200.webp?v=v35","single-back@sky":"assets/single-back-sky-1200.webp?v=v35","single-top@sky":"assets/single-top-sky-1200.webp?v=v35","single-bottom@sky":"assets/single-bottom-sky-1200.webp?v=v35","single-switch@sky":"assets/single-switch-sky-1200.webp?v=v35","single-usb@sky":"assets/single-usb-sky-1200.webp?v=v35","openwide@sky":"assets/openwide-sky-1200.webp?v=v35","overhead@sky":"assets/overhead-sky-1200.webp?v=v35","openside@sky":"assets/openside-sky-1200.webp?v=v35","closedside@sky":"assets/closedside-sky-1200.webp?v=v35","closedoblique@sky":"assets/closedoblique-sky-1200.webp?v=v35","portmacro@sky":"assets/portmacro-sky-1200.webp?v=v35","hownotes@sky":"assets/hownotes-sky-1200.webp?v=v35","single-front@starlight":"assets/single-front-starlight-1200.webp?v=v35","single-back@starlight":"assets/single-back-starlight-1200.webp?v=v35","single-top@starlight":"assets/single-top-starlight-1200.webp?v=v35","single-bottom@starlight":"assets/single-bottom-starlight-1200.webp?v=v35","single-switch@starlight":"assets/single-switch-starlight-1200.webp?v=v35","single-usb@starlight":"assets/single-usb-starlight-1200.webp?v=v35","openwide@starlight":"assets/openwide-starlight-1200.webp?v=v35","overhead@starlight":"assets/overhead-starlight-1200.webp?v=v35","openside@starlight":"assets/openside-starlight-1200.webp?v=v35","closedside@starlight":"assets/closedside-starlight-1200.webp?v=v35","closedoblique@starlight":"assets/closedoblique-starlight-1200.webp?v=v35","portmacro@starlight":"assets/portmacro-starlight-1200.webp?v=v35","hownotes@starlight":"assets/hownotes-starlight-1200.webp?v=v35","single-front@midnight":"assets/single-front-midnight-1200.webp?v=v35","single-back@midnight":"assets/single-back-midnight-1200.webp?v=v35","single-top@midnight":"assets/single-top-midnight-1200.webp?v=v35","single-bottom@midnight":"assets/single-bottom-midnight-1200.webp?v=v35","single-switch@midnight":"assets/single-switch-midnight-1200.webp?v=v35","single-usb@midnight":"assets/single-usb-midnight-1200.webp?v=v35","openwide@midnight":"assets/openwide-midnight-1200.webp?v=v35","overhead@midnight":"assets/overhead-midnight-1200.webp?v=v35","openside@midnight":"assets/openside-midnight-1200.webp?v=v35","closedside@midnight":"assets/closedside-midnight-1200.webp?v=v35","closedoblique@midnight":"assets/closedoblique-midnight-1200.webp?v=v35","portmacro@midnight":"assets/portmacro-midnight-1200.webp?v=v35","hownotes@midnight":"assets/hownotes-midnight-1200.webp?v=v35","mute":"assets/mute-3a1fba67d2-1200.webp?v=v35","active":"assets/active-710d528987-1200.webp?v=v35","voice":"assets/voice-bca24076e2-1200.webp?v=v35","acoustic":"assets/acoustic-1200.webp?v=v35","breath":"assets/breath-a6f7ba1a6c-1200.webp?v=v35"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));window.RUTTA_DISPLAY=Object.fromEntries(Object.entries({"single-front":"assets/single-front-2000.webp?v=v35-6953f53567","single-back":"assets/single-back-2000.webp?v=v35","single-top":"assets/single-top-2000.webp?v=v35","single-bottom":"assets/single-bottom-2000.webp?v=v35","single-switch":"assets/single-switch-2000.webp?v=v35","single-usb":"assets/single-usb-2000.webp?v=v35","openwide":"assets/openwide-2000.webp?v=v35","overhead":"assets/overhead-2000.webp?v=v35","openside":"assets/openside-2000.webp?v=v35","closedside":"assets/closedside-2000.webp?v=v35","closedoblique":"assets/closedoblique-2000.webp?v=v35","portmacro":"assets/portmacro-2000.webp?v=v35","hownotes":"assets/hownotes-2000.webp?v=v35","single-front@sky":"assets/single-front-sky-2000.webp?v=v35","single-back@sky":"assets/single-back-sky-2000.webp?v=v35","single-top@sky":"assets/single-top-sky-2000.webp?v=v35","single-bottom@sky":"assets/single-bottom-sky-2000.webp?v=v35","single-switch@sky":"assets/single-switch-sky-2000.webp?v=v35","single-usb@sky":"assets/single-usb-sky-2000.webp?v=v35","openwide@sky":"assets/openwide-sky-2000.webp?v=v35","overhead@sky":"assets/overhead-sky-2000.webp?v=v35","openside@sky":"assets/openside-sky-2000.webp?v=v35","closedside@sky":"assets/closedside-sky-2000.webp?v=v35","closedoblique@sky":"assets/closedoblique-sky-2000.webp?v=v35","portmacro@sky":"assets/portmacro-sky-2000.webp?v=v35","hownotes@sky":"assets/hownotes-sky-2000.webp?v=v35","single-front@starlight":"assets/single-front-starlight-2000.webp?v=v35","single-back@starlight":"assets/single-back-starlight-2000.webp?v=v35","single-top@starlight":"assets/single-top-starlight-2000.webp?v=v35","single-bottom@starlight":"assets/single-bottom-starlight-2000.webp?v=v35","single-switch@starlight":"assets/single-switch-starlight-2000.webp?v=v35","single-usb@starlight":"assets/single-usb-starlight-2000.webp?v=v35","openwide@starlight":"assets/openwide-starlight-2000.webp?v=v35","overhead@starlight":"assets/overhead-starlight-2000.webp?v=v35","openside@starlight":"assets/openside-starlight-2000.webp?v=v35","closedside@starlight":"assets/closedside-starlight-2000.webp?v=v35","closedoblique@starlight":"assets/closedoblique-starlight-2000.webp?v=v35","portmacro@starlight":"assets/portmacro-starlight-2000.webp?v=v35","hownotes@starlight":"assets/hownotes-starlight-2000.webp?v=v35","single-front@midnight":"assets/single-front-midnight-2000.webp?v=v35","single-back@midnight":"assets/single-back-midnight-2000.webp?v=v35","single-top@midnight":"assets/single-top-midnight-2000.webp?v=v35","single-bottom@midnight":"assets/single-bottom-midnight-2000.webp?v=v35","single-switch@midnight":"assets/single-switch-midnight-2000.webp?v=v35","single-usb@midnight":"assets/single-usb-midnight-2000.webp?v=v35","openwide@midnight":"assets/openwide-midnight-2000.webp?v=v35","overhead@midnight":"assets/overhead-midnight-2000.webp?v=v35","openside@midnight":"assets/openside-midnight-2000.webp?v=v35","closedside@midnight":"assets/closedside-midnight-2000.webp?v=v35","closedoblique@midnight":"assets/closedoblique-midnight-2000.webp?v=v35","portmacro@midnight":"assets/portmacro-midnight-2000.webp?v=v35","hownotes@midnight":"assets/hownotes-midnight-2000.webp?v=v35","mute":"assets/mute-3a1fba67d2-2000.webp?v=v35","active":"assets/active-710d528987-2000.webp?v=v35","voice":"assets/voice-bca24076e2-2000.webp?v=v35","acoustic":"assets/acoustic-2000.webp?v=v35","breath":"assets/breath-a6f7ba1a6c-2000.webp?v=v35"}).map(([k,p])=>[k,new URL(p,document.baseURI).href]));</script><script>/* Rutta Bar - R1 Global Multi-Region & Multi-Language i18n Storefront Engine */
 (() => {
   "use strict";
 
   const REGIONS = {
     "en-US": {
-      code: "en-US", htmlLang: "en", short: "EN", menuLabel: "English · Global",
+      code: "en-US", htmlLang: "en", dir: "ltr", short: "ENGLISH",
+      native: "English", english: "",
       suggest: "Switch to English →"
     },
-    "en-GB": {
-      code: "en-GB", htmlLang: "en-GB", short: "EN · UK", menuLabel: "English · United Kingdom",
-      suggest: "View in UK English →"
+    "zh-CN": {
+      code: "zh-CN", htmlLang: "zh-CN", dir: "ltr", short: "中文（简体）",
+      native: "中文（简体）", english: "Chinese (Simplified)",
+      suggest: "切换到中文（简体） →"
     },
-    "de-DE": {
-      code: "de-DE", htmlLang: "de", short: "DE", menuLabel: "Deutsch",
-      suggest: "Auf Deutsch anzeigen →"
-    },
-    "fr-FR": {
-      code: "fr-FR", htmlLang: "fr", short: "FR", menuLabel: "Français",
-      suggest: "Voir en français →"
-    },
-    "es-ES": {
-      code: "es-ES", htmlLang: "es", short: "ES", menuLabel: "Español",
-      suggest: "Ver en español →"
+    "zh-TW": {
+      code: "zh-TW", htmlLang: "zh-Hant", dir: "ltr", short: "中文（繁體）",
+      native: "中文（繁體）", english: "Chinese (Traditional)",
+      suggest: "切換至中文（繁體） →"
     },
     "ja-JP": {
-      code: "ja-JP", htmlLang: "ja", short: "日本語", menuLabel: "日本語",
+      code: "ja-JP", htmlLang: "ja", dir: "ltr", short: "日本語",
+      native: "日本語", english: "Japanese",
       suggest: "日本語で表示 →"
     },
     "ko-KR": {
-      code: "ko-KR", htmlLang: "ko", short: "한국어", menuLabel: "한국어",
+      code: "ko-KR", htmlLang: "ko", dir: "ltr", short: "한국어",
+      native: "한국어", english: "Korean",
       suggest: "한국어로 보기 →"
     },
-    "zh-TW": {
-      code: "zh-TW", htmlLang: "zh-Hant", short: "繁體", menuLabel: "繁體中文",
-      suggest: "切換至繁體中文 →"
+    "de-DE": {
+      code: "de-DE", htmlLang: "de", dir: "ltr", short: "DEUTSCH",
+      native: "Deutsch", english: "German",
+      suggest: "Auf Deutsch anzeigen →"
     },
-    "zh-CN": {
-      code: "zh-CN", htmlLang: "zh-CN", short: "简体", menuLabel: "简体中文",
-      suggest: "切换到简体中文 →"
+    "fr-FR": {
+      code: "fr-FR", htmlLang: "fr", dir: "ltr", short: "FRANÇAIS",
+      native: "Français", english: "French",
+      suggest: "Voir en français →"
+    },
+    "es-ES": {
+      code: "es-ES", htmlLang: "es", dir: "ltr", short: "ESPAÑOL",
+      native: "Español", english: "Spanish",
+      suggest: "Ver en español →"
+    },
+    "ar": {
+      code: "ar", htmlLang: "ar", dir: "rtl", short: "العربية",
+      native: "العربية", english: "Arabic",
+      suggest: "التبديل إلى العربية ←"
     }
   };
 
   const EN_BASE = {
-    pageTitle: "Rutta Bar - R1 | Side-Mounted USB-C Microphone for Mac",
-    pageDesc: "Rutta Bar - R1 plugs directly into the USB-C port of your Mac. 32 mm anodized aluminum body, dual Ø 0.40 mm microphones, hardware mute switch, no battery.",
-    announce: "Early-Access Team Offer · Qualified waitlist teams receive 1 complimentary Rutta Bar - R1 + 40% off for the first 3 months",
+    pageTitle: "⁦Rutta Bar - R1⁩ | Side-Mounted USB-C Microphone for Mac",
+    pageDesc: "⁦Rutta Bar - R1⁩ plugs directly into the USB-C port of your Mac. 32 mm anodized aluminum body, dual Ø 0.40 mm microphones, hardware mute switch, no battery.",
+    announce: "Early-Access Team Offer · Qualified waitlist teams receive 1 complimentary ⁦Rutta Bar - R1⁩ + 40% off for the first 3 months",
     nav: ["How It Works", "On Mac", "Acoustics", "Compatibility", "Specs"],
     view3d: "3D View",
     subtitle: "Plug straight into the side of your Mac for clear team calls, room capture, and instant hardware mute.",
@@ -1209,7 +1228,7 @@ Clearer calls, simpler mute.</h2>
     priceSub: "Standard $12 / member / mo after month 3 · $0 upfront to reserve",
     perkTitle: "Early-Access Team Perks",
     perks: [
-      ["1 complimentary Rutta Bar - R1 unit", "Qualified teams registering on the waitlist receive 1 retail R1 unit free of charge."],
+      ["1 complimentary ⁦Rutta Bar - R1⁩ unit", "Qualified teams registering on the waitlist receive 1 retail R1 unit free of charge."],
       ["40% off for your first 3 months", "Early-bird team workspace rate at $7.20 / member / mo (regularly $12), with 1-on-1 onboarding."]
     ],
     navEarly: "Early Access",
@@ -1266,9 +1285,9 @@ Clearer calls, simpler mute.</h2>
       ["Nothing to charge", "Removing the battery makes R1 ultra-compact and ready the second it touches USB-C."],
       ["Made for every Mac", "Fits laptops on the go as effortlessly as desktop Mac mini, iMac, and Mac Studio setups."]
     ],
-    whyTitle: "How Rutta Bar - R1 compares",
+    whyTitle: "How ⁦Rutta Bar - R1⁩ compares",
     whySub: "Why a 32 mm plug-in bar beats desk mics, standalone recorders, and meeting bots for everyday Mac work.",
-    cmpCols: ["", "Rutta Bar - R1", "USB Desk Mic", "Voice Recorder", "Meeting Bot"],
+    cmpCols: ["", "⁦Rutta Bar - R1⁩", "USB Desk Mic", "Voice Recorder", "Meeting Bot"],
     cmpTag: "USB-C Side-Mount",
     cmpRows: [
       ["Desk & carry", "Plugs flush (5.5 mm), zero cables", "Bulky stand & USB cord", "Extra device to carry", "Software only"],
@@ -1316,7 +1335,7 @@ Clearer calls, simpler mute.</h2>
     dimRightScale: "13.08 mm port pitch reference",
     simCableLabel: "Cable housing width",
     simResult: (w, gap) => gap < 0
-      ? `A symmetrical ${w} mm plug housing (${w / 2} mm per side) overlaps Rutta Bar - R1 by ${(-gap).toFixed(2)} mm.`
+      ? `A symmetrical ${w} mm plug housing (${w / 2} mm per side) overlaps ⁦Rutta Bar - R1⁩ by ${(-gap).toFixed(2)} mm.`
       : gap < 0.5
       ? `A symmetrical ${w} mm plug housing leaves ${gap.toFixed(2)} mm — nearly flush.`
       : `A symmetrical ${w} mm plug housing (${w / 2} mm per side) leaves ${gap.toFixed(2)} mm of clearance.`,
@@ -1325,7 +1344,7 @@ Clearer calls, simpler mute.</h2>
       openPort: "Open port", usedPort: "R1 port", palm: "Front →", shell: "Cable plug"
     },
     checkTitle: "Check before you buy",
-    checkSub: "Confirm Rutta Bar - R1 fits your Mac setup and accessories.",
+    checkSub: "Confirm ⁦Rutta Bar - R1⁩ fits your Mac setup and accessories.",
     checkCols: [
       ["Works with", [
         "All USB-C & Thunderbolt Macs: MacBook Air, MacBook Pro, iMac, Mac mini & Mac Studio",
@@ -1358,17 +1377,17 @@ Clearer calls, simpler mute.</h2>
     ],
     boxTitle: "What’s in the box",
     boxItems: [
-      "Rutta Bar - R1 USB-C Microphone × 1",
+      "⁦Rutta Bar - R1⁩ USB-C Microphone × 1",
       "Silicone USB-C dust cap × 1",
       "Microfiber carry pouch × 1",
       "Quick start guide & Rutta team onboarding card"
     ],
     faqTitle: "Questions before you buy",
     faqs: [
-      ["Which Macs does Rutta Bar - R1 work with?", "Rutta Bar - R1 works with every Mac equipped with a USB-C or Thunderbolt port — including MacBook Air, MacBook Pro, iMac, Mac mini, and Mac Studio — with zero drivers required."],
-      ["Can I use the neighboring Thunderbolt port and MagSafe 3 at the same time?", "Yes. Rutta Bar - R1 extends only 6.00 mm toward the rear. MagSafe 3 remains completely unobstructed, and adjacent Thunderbolt ports accept Apple braided cables and standard 12 mm plugs (~1.08 mm clearance)."],
+      ["Which Macs does ⁦Rutta Bar - R1⁩ work with?", "⁦Rutta Bar - R1⁩ works with every Mac equipped with a USB-C or Thunderbolt port — including MacBook Air, MacBook Pro, iMac, Mac mini, and Mac Studio — with zero drivers required."],
+      ["Can I use the neighboring Thunderbolt port and MagSafe 3 at the same time?", "Yes. ⁦Rutta Bar - R1⁩ extends only 6.00 mm toward the rear. MagSafe 3 remains completely unobstructed, and adjacent Thunderbolt ports accept Apple braided cables and standard 12 mm plugs (~1.08 mm clearance)."],
       ["Is the mute switch a true hardware mute?", "Yes. Sliding the switch back physically breaks the microphone audio path, turns off the top LED, and reveals a bright orange mechanical flag. Its state stays locked even if unplugged."],
-      ["How does pricing work, and what is included in early access?", "Hardware is $79 per device (USB-C powered, no battery to charge) plus $12 per member/month for the Rutta team workspace. Qualified teams joining the early-access waitlist receive 1 complimentary Rutta Bar - R1 unit and 40% off their first 3 months ($7.20/member/month)."],
+      ["How does pricing work, and what is included in early access?", "Hardware is $79 per device (USB-C powered, no battery to charge) plus $12 per member/month for the Rutta team workspace. Qualified teams joining the early-access waitlist receive 1 complimentary ⁦Rutta Bar - R1⁩ unit and 40% off their first 3 months ($7.20/member/month)."],
       ["Do the four finishes match Apple’s Mac aluminum colors?", "Silver, Sky Blue, Starlight, and Midnight are anodized and bead-blasted to harmonize with modern Mac aluminum finishes under everyday studio and office lighting."],
       ["How do we claim the complimentary unit, and is upfront payment required?", "No upfront payment is needed. Submit your work email and team workflow via the early-access form; our team will follow up 1-on-1 to confirm eligibility, your preferred finish, and 18-month hardware warranty coverage."]
     ],
@@ -1379,7 +1398,7 @@ Clearer calls, simpler mute.</h2>
     bagTitle: "Team Early-Access Request",
     bagItemSub: f => `Preferred finish: ${f} · USB-C for Mac`,
     earlyPriceLine: "$79 / device + $7.20 / member / mo (first 3 mos)",
-    bagShipOk: "✓ Qualified teams receive 1 complimentary Rutta Bar - R1 unit + 40% off for the first 3 months ($0 upfront)",
+    bagShipOk: "✓ Qualified teams receive 1 complimentary ⁦Rutta Bar - R1⁩ unit + 40% off for the first 3 months ($0 upfront)",
     earlyEmailLabel: "Work email",
     earlyEmailPh: "name@company.com",
     earlySizeLabel: "Team size",
@@ -1390,12 +1409,12 @@ Clearer calls, simpler mute.</h2>
     earlyInvalidTitle: "Please enter a valid work email",
     earlyInvalidBody: "We use your work email to confirm complimentary hardware eligibility and your early-bird discount.",
     bagReadyTitle: email => `Early-access request saved (${email})`,
-    bagReadyBody: (fLabel, size) => `Preferred finish: ${fLabel} · Team size: ${size}. Our team will reach out 1-on-1 to confirm your complimentary Rutta Bar - R1 unit and 40% off first-3-month rate.`,
+    bagReadyBody: (fLabel, size) => `Preferred finish: ${fLabel} · Team size: ${size}. Our team will reach out 1-on-1 to confirm your complimentary ⁦Rutta Bar - R1⁩ unit and 40% off first-3-month rate.`,
     lightAlbumProduct: f => `Gallery · ${f}`,
     lightAlbumMounted: f => `On Mac · ${f}`,
     zoomIn2x: "Zoom 2×",
     zoomOut1x: "Reset 1×",
-    modelSub: f => `Rutta Bar - R1 · ${f} · USB-C Powered`,
+    modelSub: f => `⁦Rutta Bar - R1⁩ · ${f} · USB-C Powered`,
     modelTitle: "Interactive 3D Model",
     modelLoading: "Loading 3D model…",
     modelHint: "Drag to rotate · Scroll or pinch to zoom",
@@ -1412,7 +1431,7 @@ Clearer calls, simpler mute.</h2>
       "1. Compatible with all USB-C / Thunderbolt Macs. Side-mount clearance illustrations use the 13-inch MacBook Air (13.08 mm port pitch) as a laptop reference.",
       "2. Product and on-Mac visuals are 2400px studio renders. Interactive switch & LED demos on this page never access your microphone."
     ],
-    footCopy: "© Rutta Bar - R1 · USB-C Microphone for Mac",
+    footCopy: "© ⁦Rutta Bar - R1⁩ · USB-C Microphone for Mac",
     footRight: "Team early access open · 18-month hardware warranty"
   };
 
@@ -1423,9 +1442,9 @@ Clearer calls, simpler mute.</h2>
     },
     "de-DE": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1 | Seitliches USB-C-Mikrofon für jeden Mac",
-      pageDesc: "Rutta Bar - R1 wird direkt an den USB-C-Port Ihres Mac angeschlossen. 32 mm eloxiertes Aluminium, zwei Ø 0,40 mm Mikrofone, physischer Stummschalter.",
-      announce: "Early-Access-Teamvorteil · Qualifizierte Teams erhalten 1 Rutta Bar - R1 gratis + 40 % Frühbucherrabatt in den ersten 3 Monaten",
+      pageTitle: "⁦Rutta Bar - R1⁩ | Seitliches USB-C-Mikrofon für jeden Mac",
+      pageDesc: "⁦Rutta Bar - R1⁩ wird direkt an den USB-C-Port Ihres Mac angeschlossen. 32 mm eloxiertes Aluminium, zwei Ø 0,40 mm Mikrofone, physischer Stummschalter.",
+      announce: "Early-Access-Teamvorteil · Qualifizierte Teams erhalten 1 ⁦Rutta Bar - R1⁩ gratis + 40 % Frühbucherrabatt in den ersten 3 Monaten",
       nav: ["Funktionsweise", "Am Mac", "Akustik", "Kompatibilität", "Daten"],
       view3d: "3D-Ansicht",
       subtitle: "Direkt seitlich am Mac einstecken — für klare Team-Calls, Tischgespräche und echte Hardware-Stummschaltung.",
@@ -1440,7 +1459,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "Regulär $12 / Person / Monat ab Monat 4 · $0 Anzahlung bei Reservierung",
       perkTitle: "Early-Access-Teamvorteile",
       perks: [
-        ["1 Rutta Bar - R1 Originalgerät gratis", "Qualifizierte Teams auf der Warteliste erhalten 1 Rutta Bar - R1 Seriengerät kostenlos."],
+        ["1 ⁦Rutta Bar - R1⁩ Originalgerät gratis", "Qualifizierte Teams auf der Warteliste erhalten 1 ⁦Rutta Bar - R1⁩ Seriengerät kostenlos."],
         ["40 % Frühbucherrabatt für 3 Monate", "Rutta Team-Workspace für $7.20 / Person / Monat (statt $12) inkl. persönlichem 1:1-Onboarding."]
       ],
       navEarly: "Early Access",
@@ -1492,9 +1511,9 @@ Clearer calls, simpler mute.</h2>
       statLen: "Gehäuselänge",
       statExt: "Seitlicher Überstand",
       tinyPill: "5,5 mm flach",
-      whyTitle: "Rutta Bar - R1 im Vergleich",
+      whyTitle: "⁦Rutta Bar - R1⁩ im Vergleich",
       whySub: "Warum ein 32-mm-Direktstecker im Mac-Alltag praktischer ist als Tischmikrofone, Diktiergeräte oder Meeting-Bots.",
-      cmpCols: ["", "Rutta Bar - R1", "USB-Tischmikrofon", "Diktiergerät", "Meeting-Bot"],
+      cmpCols: ["", "⁦Rutta Bar - R1⁩", "USB-Tischmikrofon", "Diktiergerät", "Meeting-Bot"],
       cmpTag: "USB-C Direktstecker",
       cmpRows: [
         ["Tisch & Transport", "Sitzt bündig (5,5 mm), null Kabel", "Stativ & USB-Kabel nötig", "Zusätzliches Gerät in der Tasche", "Nur Software"],
@@ -1522,7 +1541,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "Team-Early-Access anfragen",
       bagItemSub: f => `Wunschfarbe: ${f} · USB-C für Mac`,
       earlyPriceLine: "$79 / Gerät + $7.20 / Person / Monat (erste 3 Mon.)",
-      bagShipOk: "✓ Qualifizierte Teams erhalten 1 Rutta Bar - R1 gratis + 40 % Rabatt für 3 Monate ($0 Anzahlung)",
+      bagShipOk: "✓ Qualifizierte Teams erhalten 1 ⁦Rutta Bar - R1⁩ gratis + 40 % Rabatt für 3 Monate ($0 Anzahlung)",
       earlyEmailLabel: "Geschäftliche E-Mail",
       earlyEmailPh: "name@unternehmen.de",
       earlySizeLabel: "Teamgröße",
@@ -1533,15 +1552,15 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "Bitte gültige geschäftliche E-Mail eingeben",
       earlyInvalidBody: "Wir nutzen Ihre E-Mail zur Bestätigung Ihres Gratis-Geräts und des Frühbucherrabatts.",
       bagReadyTitle: email => `Anfrage gespeichert (${email})`,
-      bagReadyBody: (fLabel, size) => `Farbe: ${fLabel} · Teamgröße: ${size}. Unser Team meldet sich persönlich zur Bestätigung Ihres kostenlosen Rutta Bar - R1 und des 40-%-Vorteils.`,
-      footCopy: "© Rutta Bar - R1 · USB-C-Mikrofon für Mac",
+      bagReadyBody: (fLabel, size) => `Farbe: ${fLabel} · Teamgröße: ${size}. Unser Team meldet sich persönlich zur Bestätigung Ihres kostenlosen ⁦Rutta Bar - R1⁩ und des 40-%-Vorteils.`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · USB-C-Mikrofon für Mac",
       footRight: "Team-Early-Access geöffnet · 18 Monate Hardware-Garantie"
     },
     "fr-FR": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1 | Microphone USB-C latéral pour Mac",
-      pageDesc: "Rutta Bar - R1 se branche directement sur le port USB-C de votre Mac. Aluminium anodisé 32 mm, double micro Ø 0,40 mm, coupure micro matérielle.",
-      announce: "Offre Early Access Équipe · 1 Rutta Bar - R1 offert aux équipes éligibles + -40 % pendant les 3 premiers mois",
+      pageTitle: "⁦Rutta Bar - R1⁩ | Microphone USB-C latéral pour Mac",
+      pageDesc: "⁦Rutta Bar - R1⁩ se branche directement sur le port USB-C de votre Mac. Aluminium anodisé 32 mm, double micro Ø 0,40 mm, coupure micro matérielle.",
+      announce: "Offre Early Access Équipe · 1 ⁦Rutta Bar - R1⁩ offert aux équipes éligibles + -40 % pendant les 3 premiers mois",
       nav: ["Fonctionnement", "Sur Mac", "Acoustique", "Compatibilité", "Caractéristiques"],
       view3d: "Vue 3D",
       subtitle: "Branchez-le sur le côté de votre Mac pour des réunions claires et une coupure micro physique instantanée.",
@@ -1556,7 +1575,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "Puis $12 / membre / mois après le 3e mois · $0 d’acompte à l’inscription",
       perkTitle: "Avantages Équipe Early Access",
       perks: [
-        ["1 Rutta Bar - R1 officiel offert", "Les équipes éligibles inscrites sur la liste reçoivent gratuitement 1 unité Rutta Bar - R1."],
+        ["1 ⁦Rutta Bar - R1⁩ officiel offert", "Les équipes éligibles inscrites sur la liste reçoivent gratuitement 1 unité ⁦Rutta Bar - R1⁩."],
         ["-40 % pendant les 3 premiers mois", "Tarif early-bird à $7.20 / membre / mois (au lieu de $12) avec accompagnement 1-to-1."]
       ],
       navEarly: "Accès anticipé",
@@ -1605,7 +1624,7 @@ Clearer calls, simpler mute.</h2>
       tinyTitle: "32 mm d’épaisseur minimale.\nToujours avec votre Mac.",
       whyTitle: "Comparatif avec les solutions classiques",
       whySub: "Pourquoi un micro USB-C de 32 mm branché au Mac remplace avantageusement micros de table, dictaphones et bots.",
-      cmpCols: ["", "Rutta Bar - R1", "Micro USB de table", "Enregistreur vocal", "Bot de réunion"],
+      cmpCols: ["", "⁦Rutta Bar - R1⁩", "Micro USB de table", "Enregistreur vocal", "Bot de réunion"],
       cmpTag: "USB-C latéral",
       cmpRows: [
         ["Bureau & transport", "Affleurant (5,5 mm), zéro câble", "Pied encombrant et câble USB", "Appareil supplémentaire à porter", "Logiciel uniquement"],
@@ -1632,7 +1651,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "Demande d’accès anticipé équipe",
       bagItemSub: f => `Finition souhaitée : ${f} · USB-C pour Mac`,
       earlyPriceLine: "$79 / appareil + $7.20 / membre / mois (3 premiers mois)",
-      bagShipOk: "✓ 1 Rutta Bar - R1 offert aux équipes éligibles + -40 % les 3 premiers mois ($0 d’acompte)",
+      bagShipOk: "✓ 1 ⁦Rutta Bar - R1⁩ offert aux équipes éligibles + -40 % les 3 premiers mois ($0 d’acompte)",
       earlyEmailLabel: "E-mail professionnel",
       earlyEmailPh: "nom@entreprise.fr",
       earlySizeLabel: "Taille de l’équipe",
@@ -1643,15 +1662,15 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "Veuillez saisir un e-mail professionnel valide",
       earlyInvalidBody: "Nous utilisons votre e-mail professionnel pour confirmer votre éligibilité à l’unité offerte.",
       bagReadyTitle: email => `Demande enregistrée (${email})`,
-      bagReadyBody: (fLabel, size) => `Finition : ${fLabel} · Équipe : ${size}. Notre équipe vous contactera en 1-to-1 pour confirmer votre Rutta Bar - R1 offert et le tarif à -40 %.`,
-      footCopy: "© Rutta Bar - R1 · Microphone USB-C pour Mac",
+      bagReadyBody: (fLabel, size) => `Finition : ${fLabel} · Équipe : ${size}. Notre équipe vous contactera en 1-to-1 pour confirmer votre ⁦Rutta Bar - R1⁩ offert et le tarif à -40 %.`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Microphone USB-C pour Mac",
       footRight: "Accès anticipé équipe ouvert · Garantie matérielle 18 mois"
     },
     "es-ES": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1 | Micrófono USB-C lateral para Mac",
-      pageDesc: "Rutta Bar - R1 se conecta directamente al puerto USB-C de tu Mac. Aluminio anodizado de 32 mm, doble micrófono Ø 0,40 mm e interruptor físico de silencio.",
-      announce: "Oferta Early Access para Equipos · 1 Rutta Bar - R1 de cortesía para equipos seleccionados + 40 % dto. los 3 primeros meses",
+      pageTitle: "⁦Rutta Bar - R1⁩ | Micrófono USB-C lateral para Mac",
+      pageDesc: "⁦Rutta Bar - R1⁩ se conecta directamente al puerto USB-C de tu Mac. Aluminio anodizado de 32 mm, doble micrófono Ø 0,40 mm e interruptor físico de silencio.",
+      announce: "Oferta Early Access para Equipos · 1 ⁦Rutta Bar - R1⁩ de cortesía para equipos seleccionados + 40 % dto. los 3 primeros meses",
       nav: ["Cómo funciona", "En el Mac", "Acústica", "Compatibilidad", "Especificaciones"],
       view3d: "Vista 3D",
       subtitle: "Conéctalo al lateral de tu Mac para llamadas nítidas, reuniones de mesa y silencio físico al instante.",
@@ -1666,7 +1685,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "Tarifa estándar de $12 / miembro / mes tras el 3.er mes · $0 por adelantado",
       perkTitle: "Beneficios Early Access para Equipos",
       perks: [
-        ["1 Rutta Bar - R1 original de cortesía", "Los equipos seleccionados en la lista de espera reciben 1 unidad oficial Rutta Bar - R1 sin coste."],
+        ["1 ⁦Rutta Bar - R1⁩ original de cortesía", "Los equipos seleccionados en la lista de espera reciben 1 unidad oficial ⁦Rutta Bar - R1⁩ sin coste."],
         ["40 % de descuento los primeros 3 meses", "Suscripción de equipo a $7.20 / miembro / mes (antes $12) con incorporación 1 a 1."]
       ],
       navEarly: "Acceso anticipado",
@@ -1701,7 +1720,7 @@ Clearer calls, simpler mute.</h2>
       tinyTitle: "32 mm al ras.\nVa adonde vaya tu Mac.",
       whyTitle: "Comparativa frente a otras opciones",
       whySub: "Por qué una barra USB-C de 32 mm en el lateral del Mac supera a micrófonos de mesa, grabadoras y bots.",
-      cmpCols: ["", "Rutta Bar - R1", "Micrófono de mesa", "Grabadora de voz", "Bot de reuniones"],
+      cmpCols: ["", "⁦Rutta Bar - R1⁩", "Micrófono de mesa", "Grabadora de voz", "Bot de reuniones"],
       cmpTag: "USB-C lateral",
       cmpRows: [
         ["Escritorio y porte", "Al ras (5,5 mm), cero cables", "Soporte y cable sobre la mesa", "Otro dispositivo que llevar", "Solo software"],
@@ -1728,7 +1747,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "Solicitud Early Access de Equipo",
       bagItemSub: f => `Acabado preferido: ${f} · USB-C para Mac`,
       earlyPriceLine: "$79 / unidad + $7.20 / miembro / mes (3 primeros meses)",
-      bagShipOk: "✓ Equipos seleccionados reciben 1 Rutta Bar - R1 gratis + 40 % dto. por 3 meses ($0 inicial)",
+      bagShipOk: "✓ Equipos seleccionados reciben 1 ⁦Rutta Bar - R1⁩ gratis + 40 % dto. por 3 meses ($0 inicial)",
       earlyEmailLabel: "Correo corporativo",
       earlyEmailPh: "nombre@empresa.com",
       earlySizeLabel: "Tamaño del equipo",
@@ -1739,15 +1758,15 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "Introduce un correo corporativo válido",
       earlyInvalidBody: "Usamos tu correo de trabajo para confirmar la unidad de cortesía y el descuento early-bird.",
       bagReadyTitle: email => `Solicitud registrada (${email})`,
-      bagReadyBody: (fLabel, size) => `Acabado: ${fLabel} · Equipo: ${size}. Nuestro equipo te contactará 1 a 1 para confirmar tu Rutta Bar - R1 de cortesía y el 40 % de descuento.`,
-      footCopy: "© Rutta Bar - R1 · Micrófono USB-C para Mac",
+      bagReadyBody: (fLabel, size) => `Acabado: ${fLabel} · Equipo: ${size}. Nuestro equipo te contactará 1 a 1 para confirmar tu ⁦Rutta Bar - R1⁩ de cortesía y el 40 % de descuento.`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Micrófono USB-C para Mac",
       footRight: "Acceso anticipado para equipos abierto · 18 meses de garantía"
     },
     "ja-JP": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1 | Mac用 サイドマウント USB-C マイク",
-      pageDesc: "Rutta Bar - R1 は Mac の USB-C ポートに直挿しできる 32 mm アルミ製チームマイク。Ø 0.40 mm デュアルマイクと物理ミュートスイッチを搭載。",
-      announce: "早期導入チーム特典 ｜ 審査通過チームに Rutta Bar - R1 本体を 1 台贈呈 ＋ 最初の 3 ヶ月間 40% OFF",
+      pageTitle: "⁦Rutta Bar - R1⁩ | Mac用 サイドマウント USB-C マイク",
+      pageDesc: "⁦Rutta Bar - R1⁩ は Mac の USB-C ポートに直挿しできる 32 mm アルミ製チームマイク。Ø 0.40 mm デュアルマイクと物理ミュートスイッチを搭載。",
+      announce: "早期導入チーム特典 ｜ 審査通過チームに ⁦Rutta Bar - R1⁩ 本体を 1 台贈呈 ＋ 最初の 3 ヶ月間 40% OFF",
       nav: ["使い方", "Mac装着", "音響設計", "互換性", "仕様"],
       view3d: "3D表示",
       subtitle: "Mac の側面に挿すだけ。クリアな通話・対面ミーティング収音と、確実な物理ミュートをひとつに。",
@@ -1762,7 +1781,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "4ヶ月目以降は通常 $12 / 名 / 月 ・ 事前決済なし（$0）でエントリー",
       perkTitle: "早期導入チーム限定特典",
       perks: [
-        ["Rutta Bar - R1 正規製品を 1 台無償進呈", "ウェイトリスト登録後に審査を通過した導入検討チームへ、製品版 R1 を 1 台プレゼントします。"],
+        ["⁦Rutta Bar - R1⁩ 正規製品を 1 台無償進呈", "ウェイトリスト登録後に審査を通過した導入検討チームへ、製品版 R1 を 1 台プレゼントします。"],
         ["最初の 3 ヶ月間は早割 40% OFF", "Rutta チームワークスペースを $7.20 / 名 / 月（通常 $12）で利用可能。1対1の導入サポート付き。"]
       ],
       navEarly: "先行予約",
@@ -1816,7 +1835,7 @@ Clearer calls, simpler mute.</h2>
       tinyPill: "薄さ 5.5 mm",
       whyTitle: "一般的な会議ツールとの違い",
       whySub: "卓上マイクやICレコーダー、録画ボットの煩わしさを、32 mm の直挿し設計ひとつで解消します。",
-      cmpCols: ["比較項目", "Rutta Bar - R1", "USB 卓上マイク", "ボイスレコーダー", "会議録画ボット"],
+      cmpCols: ["比較項目", "⁦Rutta Bar - R1⁩", "USB 卓上マイク", "ボイスレコーダー", "会議録画ボット"],
       cmpTag: "Mac 側面直挿し",
       cmpRows: [
         ["配線・持ち運び", "出っ張り 5.5 mm・ケーブルゼロ", "スタンドと長いUSBケーブルが必要", "別端末を常に持ち歩く手間", "ソフトのみ"],
@@ -1851,7 +1870,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "チーム先行導入エントリー",
       bagItemSub: f => `ご希望カラー：${f} · 全 USB-C Mac 対応`,
       earlyPriceLine: "$79 / 台 + $7.20 / 名 / 月（最初の3ヶ月）",
-      bagShipOk: "✓ 審査通過チームに Rutta Bar - R1 本体を 1 台贈呈 ＋ 最初の3ヶ月 40% OFF（事前決済 $0）",
+      bagShipOk: "✓ 審査通過チームに ⁦Rutta Bar - R1⁩ 本体を 1 台贈呈 ＋ 最初の3ヶ月 40% OFF（事前決済 $0）",
       earlyEmailLabel: "法人メールアドレス",
       earlyEmailPh: "name@company.co.jp",
       earlySizeLabel: "チーム人数",
@@ -1862,15 +1881,15 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "有効なメールアドレスを入力してください",
       earlyInvalidBody: "無償提供枠および早割特典のご案内をメールでお送りします。",
       bagReadyTitle: email => `エントリーを受け付けました（${email}）`,
-      bagReadyBody: (fLabel, size) => `ご希望仕上げ：${fLabel} · チーム規模：${size}。担当者より1対1でご連絡し、Rutta Bar - R1 無償提供枠と早割40% OFFをご案内いたします。`,
-      footCopy: "© Rutta Bar - R1 · Mac用 USB-C マイク",
+      bagReadyBody: (fLabel, size) => `ご希望仕上げ：${fLabel} · チーム規模：${size}。担当者より1対1でご連絡し、⁦Rutta Bar - R1⁩ 無償提供枠と早割40% OFFをご案内いたします。`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Mac用 USB-C マイク",
       footRight: "チーム先行予約受付中 · 18ヶ月製品保証"
     },
     "ko-KR": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1 | Mac용 사이드 장착 USB-C 마이크",
+      pageTitle: "⁦Rutta Bar - R1⁩ | Mac용 사이드 장착 USB-C 마이크",
       pageDesc: "모든 USB-C Mac에 바로 꽂아 쓰는 32 mm 아노다이징 알루미늄 마이크. Ø 0.40 mm 듀얼 마이크와 물리 음소거 스위치 탑재.",
-      announce: "얼리액세스 팀 혜택 · 선정된 대기명단 팀에 Rutta Bar - R1 정품 1대 무료 증정 + 첫 3개월 40% 얼리버드 할인",
+      announce: "얼리액세스 팀 혜택 · 선정된 대기명단 팀에 ⁦Rutta Bar - R1⁩ 정품 1대 무료 증정 + 첫 3개월 40% 얼리버드 할인",
       nav: ["작동 원리", "Mac 장착", "음향 설계", "호환성", "제품 사양"],
       view3d: "3D 보기",
       subtitle: "Mac 측면에 바로 꽂아 선명한 팀 통화와 즉각적인 하드웨어 음소거를 경험하세요.",
@@ -1885,7 +1904,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "4개월 차부터 정상가 $12 / 인 / 월 · 선결제 없이 $0 무료 신청",
       perkTitle: "얼리액세스 팀 전용 혜택",
       perks: [
-        ["Rutta Bar - R1 정품 1대 무료 증정", "도입 의향서를 제출하고 선정된 초기 팀에 Rutta Bar - R1 정품 하드웨어 1대를 무상 증정합니다."],
+        ["⁦Rutta Bar - R1⁩ 정품 1대 무료 증정", "도입 의향서를 제출하고 선정된 초기 팀에 ⁦Rutta Bar - R1⁩ 정품 하드웨어 1대를 무상 증정합니다."],
         ["첫 3개월 얼리버드 40% 할인", "팀 워크스페이스를 월 $7.20 / 인 (정가 $12)으로 이용하며 1:1 온보딩을 지원받으실 수 있습니다."]
       ],
       navEarly: "얼리액세스",
@@ -1920,7 +1939,7 @@ Clearer calls, simpler mute.</h2>
       tinyTitle: "32 mm 밀착 디자인.\nMac이 가는 곳 어디든 함께.",
       whyTitle: "기존 회의 방식과의 비교",
       whySub: "탁상용 마이크, 보이스 레코더, 회의 봇 대신 32 mm 직결 바 하나로 깔끔하게 해결합니다.",
-      cmpCols: ["비교 항목", "Rutta Bar - R1", "USB 탁상용 마이크", "휴대용 녹음기", "회의 녹음 봇"],
+      cmpCols: ["비교 항목", "⁦Rutta Bar - R1⁩", "USB 탁상용 마이크", "휴대용 녹음기", "회의 녹음 봇"],
       cmpTag: "USB-C 측면 직결",
       cmpRows: [
         ["설치 및 휴대", "5.5 mm 밀착 장착 · 케이블 제로", "스탠드와 긴 케이블 필요", "별도 기기를 챙겨야 함", "소프트웨어 전용"],
@@ -1947,7 +1966,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "팀 얼리액세스 신청",
       bagItemSub: f => `선호 컬러: ${f} · 모든 USB-C Mac 호환`,
       earlyPriceLine: "$79 / 대 + $7.20 / 인 / 월 (첫 3개월)",
-      bagShipOk: "✓ 선정된 대기명단 팀에 Rutta Bar - R1 정품 1대 증정 + 첫 3개월 40% 할인 ($0 선결제)",
+      bagShipOk: "✓ 선정된 대기명단 팀에 ⁦Rutta Bar - R1⁩ 정품 1대 증정 + 첫 3개월 40% 할인 ($0 선결제)",
       earlyEmailLabel: "업무용 이메일",
       earlyEmailPh: "name@company.kr",
       earlySizeLabel: "팀 규모",
@@ -1958,15 +1977,15 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "유효한 업무용 이메일을 입력해 주세요",
       earlyInvalidBody: "증정 기기 대상 확인 및 얼리버드 할인 안내를 위해 이메일이 필요합니다.",
       bagReadyTitle: email => `얼리액세스 신청이 저장되었습니다 (${email})`,
-      bagReadyBody: (fLabel, size) => `선호 컬러: ${fLabel} · 팀 규모: ${size}. 담당자가 1:1로 연락드려 Rutta Bar - R1 무상 증정 및 40% 할인 혜택을 안내해 드립니다.`,
-      footCopy: "© Rutta Bar - R1 · Mac용 USB-C 마이크",
+      bagReadyBody: (fLabel, size) => `선호 컬러: ${fLabel} · 팀 규모: ${size}. 담당자가 1:1로 연락드려 ⁦Rutta Bar - R1⁩ 무상 증정 및 40% 할인 혜택을 안내해 드립니다.`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Mac용 USB-C 마이크",
       footRight: "팀 얼리액세스 접수 중 · 18개월 하드웨어 보증"
     },
     "zh-TW": {
       ...EN_BASE,
-      pageTitle: "Rutta Bar - R1｜Mac 側插式 USB-C 團隊麥克風",
-      pageDesc: "Rutta Bar - R1 直插全系列 USB-C Mac。32 mm 陽極氧化鋁機身、Ø 0.40 mm 遠距雙麥克風與實體靜音撥鍵，免充電即插即用。",
-      announce: "早期團隊預訂權益 · 提交意向並通過審核的團隊免費獲贈 1 台 Rutta Bar - R1 正品，享前 3 個月早鳥 6 折使用",
+      pageTitle: "⁦Rutta Bar - R1⁩｜Mac 側插式 USB-C 團隊麥克風",
+      pageDesc: "⁦Rutta Bar - R1⁩ 直插全系列 USB-C Mac。32 mm 陽極氧化鋁機身、Ø 0.40 mm 遠距雙麥克風與實體靜音撥鍵，免充電即插即用。",
+      announce: "早期團隊預訂權益 · 提交意向並通過審核的團隊免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正品，享前 3 個月早鳥 6 折使用",
       nav: ["原理", "裝機", "聲學", "相容性", "規格"],
       view3d: "3D 檢視",
       subtitle: "直接插在 Mac 側邊，開啟清晰團隊拾音與實體硬體靜音。",
@@ -1981,7 +2000,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "第 4 個月起恢復標準價 $12 / 人 / 月 · $0 免預付提交意向",
       perkTitle: "早期團隊專屬權益",
       perks: [
-        ["免費獲贈 1 台 Rutta Bar - R1 正品", "提交團隊意向登記並通過審核的早期團隊，免費獲贈 1 台 Rutta Bar - R1 正式版硬體。"],
+        ["免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正品", "提交團隊意向登記並通過審核的早期團隊，免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正式版硬體。"],
         ["前 3 個月享早鳥 6 折使用", "Rutta 團隊協作空間早鳥價 $7.20 / 人 / 月（原價 $12 / 人 / 月），含 1 對 1 接入支援。"]
       ],
       navEarly: "早鳥申請",
@@ -2022,7 +2041,7 @@ Clearer calls, simpler mute.</h2>
       tinyTitle: "機身僅長 32 mm，\n隨手跟著 Mac 走",
       whyTitle: "與常見會議方案比，差別在哪",
       whySub: "把收音、實體閉麥與會後整理合併進一枚 32 mm 直插配件，省掉桌面線材與多餘步驟。",
-      cmpCols: ["對比維度", "Rutta Bar - R1", "傳統桌面麥克風", "獨立錄音筆", "會議錄音機器人"],
+      cmpCols: ["對比維度", "⁦Rutta Bar - R1⁩", "傳統桌面麥克風", "獨立錄音筆", "會議錄音機器人"],
       cmpTag: "Mac 側邊直插",
       cmpRows: [
         ["桌面與攜帶", "貼合機身僅外伸 5.5 mm，零線材", "需擺支架與連接線，換會議室麻煩", "出門需多帶一台設備", "純軟體，無硬體"],
@@ -2039,7 +2058,7 @@ Clearer calls, simpler mute.</h2>
       modes: { ready: "開啟", voice: "正在輸入", off: "實體靜音" },
       dimTitle: "32 mm，為相鄰接口留足餘量",
       checkTitle: "購買前先核對",
-      checkSub: "快速確認 Rutta Bar - R1 與您的 Mac 及常用線材完全適配。",
+      checkSub: "快速確認 ⁦Rutta Bar - R1⁩ 與您的 Mac 及常用線材完全適配。",
       checkCols: [
         ["完全適用", [
           "全系列 USB-C / Thunderbolt 接口 Mac：MacBook Air、MacBook Pro、iMac、Mac mini 與 Mac Studio",
@@ -2061,17 +2080,17 @@ Clearer calls, simpler mute.</h2>
       specsTitle: "規格參數",
       boxTitle: "包裝清單",
       boxItems: [
-        "Rutta Bar - R1 側插式團隊麥克風 × 1",
+        "⁦Rutta Bar - R1⁩ 側插式團隊麥克風 × 1",
         "USB-C 矽膠防塵保護帽 × 1",
         "便攜超纖收納袋 × 1",
         "快速入門指南與 Rutta 團隊接入說明卡"
       ],
       faqTitle: "預訂前常見疑問",
       faqs: [
-        ["Rutta Bar - R1 支援哪些 Mac 機型？", "相容所有配備 USB-C 或 Thunderbolt 接口的 Mac，包括 MacBook Air、MacBook Pro、iMac、Mac mini 以及 Mac Studio，免驅即插即用。"],
-        ["插在 MacBook 上時，旁邊的 Thunderbolt 口和 MagSafe 3 還能同時用嗎？", "完全可以。Rutta Bar - R1 僅向後延伸 6.00 mm，MagSafe 3 不受遮擋；相鄰接口可順暢插入 Apple 原廠編織線與 12 mm 常規 USB-C 線頭（餘量約 1.08 mm）。"],
+        ["⁦Rutta Bar - R1⁩ 支援哪些 Mac 機型？", "相容所有配備 USB-C 或 Thunderbolt 接口的 Mac，包括 MacBook Air、MacBook Pro、iMac、Mac mini 以及 Mac Studio，免驅即插即用。"],
+        ["插在 MacBook 上時，旁邊的 Thunderbolt 口和 MagSafe 3 還能同時用嗎？", "完全可以。⁦Rutta Bar - R1⁩ 僅向後延伸 6.00 mm，MagSafe 3 不受遮擋；相鄰接口可順暢插入 Apple 原廠編織線與 12 mm 常規 USB-C 線頭（餘量約 1.08 mm）。"],
         ["側面撥鍵是硬體級物理靜音嗎？", "是的。向左滑至靜音止點即從硬體層切斷音訊採集並熄滅頂面燈號，同時露出醒目橙色標記；拔出重插也會保持目前物理擋位。"],
-        ["產品如何定價？早期團隊預訂有哪些權益？", "硬體定價為 $79 / 台（USB-C 直接供電免充電），Rutta 團隊協作空間標準價為 $12 / 人 / 月。提交團隊意向並通過審核的早期團隊可免費獲贈 1 台 Rutta Bar - R1 正品，並享前 3 個月早鳥 6 折優惠（折後 $7.20 / 人 / 月）。"],
+        ["產品如何定價？早期團隊預訂有哪些權益？", "硬體定價為 $79 / 台（USB-C 直接供電免充電），Rutta 團隊協作空間標準價為 $12 / 人 / 月。提交團隊意向並通過審核的早期團隊可免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正品，並享前 3 個月早鳥 6 折優惠（折後 $7.20 / 人 / 月）。"],
         ["四個配色和 Mac 鋁合金機身顏色匹配嗎？", "銀色、天藍色、星光色與午夜色均參照 Mac 噴砂陽極氧化鋁色系調校，日常辦公光線下與機身自然融合。"],
         ["申請早期團隊福利需要提前付款嗎？保養如何保障？", "登記階段無需支付任何預付款。提交企業信箱與團隊規模後，我們將一對一聯繫確認贈機資格與機身配色；所有正品硬體均享 18 個月官方保養。"]
       ],
@@ -2082,7 +2101,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "申請團隊早鳥權益",
       bagItemSub: f => `意向配色：${f} · 全系列 USB-C Mac 通用`,
       earlyPriceLine: "$79 / 台 + $7.20 / 人 / 月（前 3 個月早鳥 6 折）",
-      bagShipOk: "✓ 審核通過的早期意向團隊免費獲贈 1 台 Rutta Bar - R1 正品 + 前 3 個月 6 折（$0 免預付）",
+      bagShipOk: "✓ 審核通過的早期意向團隊免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正品 + 前 3 個月 6 折（$0 免預付）",
       earlyEmailLabel: "企業 / 團隊信箱",
       earlyEmailPh: "name@company.com",
       earlySizeLabel: "團隊規模",
@@ -2093,14 +2112,14 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "請填寫有效的企業或工作信箱",
       earlyInvalidBody: "我們將透過此信箱與您一對一確認贈機資格與早鳥 6 折權益。",
       bagReadyTitle: email => `團隊意向已登記（${email}）`,
-      bagReadyBody: (fLabel, size) => `意向外觀：${fLabel} · 團隊規模：${size}。我們將一對一與您聯繫，確認免費獲贈 1 台 Rutta Bar - R1 正品及前 3 個月早鳥 6 折方案。`,
-      footCopy: "© Rutta Bar - R1 · Mac 側插式團隊麥克風",
+      bagReadyBody: (fLabel, size) => `意向外觀：${fLabel} · 團隊規模：${size}。我們將一對一與您聯繫，確認免費獲贈 1 台 ⁦Rutta Bar - R1⁩ 正品及前 3 個月早鳥 6 折方案。`,
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Mac 側插式團隊麥克風",
       footRight: "早期團隊預訂開放中 · 18 個月官方硬體保養"
     },
     "zh-CN": {
-      pageTitle: "Rutta Bar - R1 — Mac 侧插式 USB-C 团队麦克风",
-      pageDesc: "Rutta Bar - R1 兼容全系 USB-C Mac：32 mm 阳极氧化铝机身、Ø 0.40 mm 远距双麦、实体物理静音拨键与即插供电。",
-      announce: "早期团队预订权益 · 提交意向并通过审核的团队可获赠 1 台 Rutta Bar - R1 正品，享前 3 个月早鸟 6 折使用",
+      pageTitle: "⁦Rutta Bar - R1⁩ — Mac 侧插式 USB-C 团队麦克风",
+      pageDesc: "⁦Rutta Bar - R1⁩ 兼容全系 USB-C Mac：32 mm 阳极氧化铝机身、Ø 0.40 mm 远距双麦、实体物理静音拨键与即插供电。",
+      announce: "早期团队预订权益 · 提交意向并通过审核的团队可获赠 1 台 ⁦Rutta Bar - R1⁩ 正品，享前 3 个月早鸟 6 折使用",
       nav: ["原理", "装机", "声学", "兼容", "规格"],
       view3d: "3D 视图",
       subtitle: "直接插在 Mac 侧边的 USB‑C 麦克风，兼顾单人通话、多人讨论与实体静音。",
@@ -2115,7 +2134,7 @@ Clearer calls, simpler mute.</h2>
       priceSub: "第 4 个月起恢复标准价 $12 / 人 / 月 · $0 免预付登记团队意向",
       perkTitle: "早期团队专属权益",
       perks: [
-        ["免费获赠 1 台 Rutta Bar - R1 正品", "提交团队意向登记并通过审核的早期团队，可免费获赠 1 台 Rutta Bar - R1 正式版硬件。"],
+        ["免费获赠 1 台 ⁦Rutta Bar - R1⁩ 正品", "提交团队意向登记并通过审核的早期团队，可免费获赠 1 台 ⁦Rutta Bar - R1⁩ 正式版硬件。"],
         ["前 3 个月享早鸟 6 折使用", "Rutta 团队协作空间早鸟价 $7.20 / 人 / 月（原价 $12 / 人 / 月），含 1 对 1 接入跟进。"]
       ],
       navEarly: "早鸟申请",
@@ -2174,7 +2193,7 @@ Clearer calls, simpler mute.</h2>
       ],
       whyTitle: "和常见会议方案比，差别在哪",
       whySub: "把收音、实体闭麦和会后整理合并进一枚 32 mm 直插配件，省掉桌面线材与多余步骤。",
-      cmpCols: ["对比维度", "Rutta Bar - R1", "传统桌面麦克风", "独立录音笔", "会议录音机器人"],
+      cmpCols: ["对比维度", "⁦Rutta Bar - R1⁩", "传统桌面麦克风", "独立录音笔", "会议录音机器人"],
       cmpTag: "Mac 侧边直插",
       cmpRows: [
         ["桌面与携带", "贴合机身仅外伸 5.5 mm，零线材", "需摆支架与连接线，换会议室麻烦", "出门需多带一台设备", "纯软件，无硬件"],
@@ -2222,16 +2241,16 @@ Clearer calls, simpler mute.</h2>
       dimRightScale: "13.08 mm 双口中心距参考",
       simCableLabel: "模拟线头外宽",
       simResult: (w, gap) => gap < 0
-        ? `外宽 ${w} mm 的对称线头，两侧各占 ${w / 2} mm，会与 Rutta Bar - R1 重叠 ${(-gap).toFixed(2)} mm。`
+        ? `外宽 ${w} mm 的对称线头，两侧各占 ${w / 2} mm，会与 ⁦Rutta Bar - R1⁩ 重叠 ${(-gap).toFixed(2)} mm。`
         : gap < 0.5
         ? `外宽 ${w} mm 的对称线头，只剩 ${gap.toFixed(2)} mm，几乎贴边。`
-        : `外宽 ${w} mm 的对称线头，两侧各占 ${w / 2} mm，与 Rutta Bar - R1 之间还剩 ${gap.toFixed(2)} mm。`,
+        : `外宽 ${w} mm 的对称线头，两侧各占 ${w / 2} mm，与 ⁦Rutta Bar - R1⁩ 之间还剩 ${gap.toFixed(2)} mm。`,
       svgLabels: {
         top: "俯视", side: "正侧视", pitch: "R 与灯中心距 2.60", mounted: "装机侧视",
         openPort: "空闲接口", usedPort: "占用口", palm: "前向 →", shell: "线头外壳"
       },
       checkTitle: "购买前先核对",
-      checkSub: "快速确认 Rutta Bar - R1 与您的 Mac 及常用外设线缆完全适配。",
+      checkSub: "快速确认 ⁦Rutta Bar - R1⁩ 与您的 Mac 及常用外设线缆完全适配。",
       checkCols: [
         ["完全适用", [
           "全系 USB‑C / 雷雳接口 Mac：MacBook Air、MacBook Pro、iMac、Mac mini 与 Mac Studio",
@@ -2264,17 +2283,17 @@ Clearer calls, simpler mute.</h2>
       ],
       boxTitle: "包装清单",
       boxItems: [
-        "Rutta Bar - R1 侧插式团队麦克风 × 1",
+        "⁦Rutta Bar - R1⁩ 侧插式团队麦克风 × 1",
         "USB‑C 硅胶防尘保护帽 × 1",
         "便携超纤收纳袋 × 1",
         "快速入门指南与 Rutta 团队接入说明卡"
       ],
       faqTitle: "预订前常见疑问",
       faqs: [
-        ["Rutta Bar - R1 支持哪些 Mac 机型？", "兼容所有配备 USB‑C 或雷雳（Thunderbolt）接口的 Mac，包括 MacBook Air、MacBook Pro、iMac、Mac mini 以及 Mac Studio，免驱即插即用。"],
-        ["插在 MacBook 上时，旁边的雷雳口和 MagSafe 3 还能同时用吗？", "完全可以。Rutta Bar - R1 仅向后延伸 6.00 mm，MagSafe 3 不受遮挡；相邻雷雳口可顺畅插入 Apple 原装编织线与 12 mm 常规 USB‑C 线头（以 13.08 mm 端口中心距计余量约 1.08 mm）。"],
+        ["⁦Rutta Bar - R1⁩ 支持哪些 Mac 机型？", "兼容所有配备 USB‑C 或雷雳（Thunderbolt）接口的 Mac，包括 MacBook Air、MacBook Pro、iMac、Mac mini 以及 Mac Studio，免驱即插即用。"],
+        ["插在 MacBook 上时，旁边的雷雳口和 MagSafe 3 还能同时用吗？", "完全可以。⁦Rutta Bar - R1⁩ 仅向后延伸 6.00 mm，MagSafe 3 不受遮挡；相邻雷雳口可顺畅插入 Apple 原装编织线与 12 mm 常规 USB‑C 线头（以 13.08 mm 端口中心距计余量约 1.08 mm）。"],
         ["侧面拨键是硬件级物理静音吗？", "是的。向左滑至静音止点即从硬件层切断音频采集链路并熄灭顶面状态灯，同时露出高饱和橙色机械标记；即使拔出重插也会保持当前物理挡位。"],
-        ["产品如何定价？早期团队预订有哪些福利？", "硬件定价为 $79 / 台（USB‑C 直接供电免充电），Rutta 团队协作空间标准价为 $12 / 人 / 月。提交团队意向并通过审核的早期团队可免费获赠 1 台 Rutta Bar - R1 正品，并享前 3 个月早鸟 6 折优惠（折后 $7.20 / 人 / 月）。"],
+        ["产品如何定价？早期团队预订有哪些福利？", "硬件定价为 $79 / 台（USB‑C 直接供电免充电），Rutta 团队协作空间标准价为 $12 / 人 / 月。提交团队意向并通过审核的早期团队可免费获赠 1 台 ⁦Rutta Bar - R1⁩ 正品，并享前 3 个月早鸟 6 折优惠（折后 $7.20 / 人 / 月）。"],
         ["四个配色和 Mac 铝合金机身颜色匹配吗？", "银色、天蓝色、星光色与午夜色均参照 Mac 喷砂阳极氧化铝色系调校，日常办公与桌面光线下与机身自然融合。"],
         ["申请早期团队福利需要提前付款吗？质保如何保障？", "登记阶段无需支付任何预付款。提交企业邮箱与团队规模后，我们会一对一联系确认赠机资格与机身配色；所有正品硬件均享 18 个月官方质保。"]
       ],
@@ -2285,7 +2304,7 @@ Clearer calls, simpler mute.</h2>
       bagTitle: "申请团队早鸟权益",
       bagItemSub: f => `意向配色：${f} · 全系 USB‑C Mac 通用`,
       earlyPriceLine: "$79 / 台 + $7.20 / 人 / 月（前 3 个月早鸟 6 折）",
-      bagShipOk: "✓ 审核通过的早期意向团队免费获赠 1 台 Rutta Bar - R1 正品 + 前 3 个月 6 折（$0 免预付）",
+      bagShipOk: "✓ 审核通过的早期意向团队免费获赠 1 台 ⁦Rutta Bar - R1⁩ 正品 + 前 3 个月 6 折（$0 免预付）",
       earlyEmailLabel: "企业 / 团队邮箱",
       earlyEmailPh: "name@company.com",
       earlySizeLabel: "团队规模",
@@ -2296,12 +2315,12 @@ Clearer calls, simpler mute.</h2>
       earlyInvalidTitle: "请填写有效的企业或工作邮箱",
       earlyInvalidBody: "我们将通过此邮箱与您一对一确认赠机资格与早鸟 6 折权益。",
       bagReadyTitle: email => `团队意向已登记（${email}）`,
-      bagReadyBody: (fLabel, size) => `意向外观：${fLabel} · 团队规模：${size}。我们将一对一与您联系，确认免费获赠 1 台 Rutta Bar - R1 正品及前 3 个月早鸟 6 折方案。`,
+      bagReadyBody: (fLabel, size) => `意向外观：${fLabel} · 团队规模：${size}。我们将一对一与您联系，确认免费获赠 1 台 ⁦Rutta Bar - R1⁩ 正品及前 3 个月早鸟 6 折方案。`,
       lightAlbumProduct: f => `商品大图 · ${f}`,
       lightAlbumMounted: f => `装机大图 · ${f}`,
       zoomIn2x: "放大 2×",
       zoomOut1x: "还原 1×",
-      modelSub: f => `Rutta Bar - R1 · ${f} · USB-C 供电`,
+      modelSub: f => `⁦Rutta Bar - R1⁩ · ${f} · USB-C 供电`,
       modelTitle: "3D 交互模型",
       modelLoading: "正在载入 3D 模型…",
       modelHint: "拖动旋转 · 滚轮或双指缩放",
@@ -2318,21 +2337,246 @@ Clearer calls, simpler mute.</h2>
         "1. 兼容全系配备 USB‑C / 雷雳接口的 Mac。装机侧视与相邻线头余量图以 13 英寸 MacBook Air（两口中心距 13.08 mm）作为笔记本侧插参考示例。",
         "2. 商品与装机画面均为 2400px 高精度渲染示意；页面中的开关与状态灯切换为视觉模拟，不会访问或录制您的麦克风。"
       ],
-      footCopy: "© Rutta Bar - R1 · Mac 侧插式团队麦克风",
+      footCopy: "© ⁦Rutta Bar - R1⁩ · Mac 侧插式团队麦克风",
       footRight: "早期团队预订开放中 · 18 个月官方硬件质保"
+    },
+    "ar": {
+      pageTitle: "⁦Rutta Bar - R1⁩ | ميكروفون USB-C جانبي لأجهزة Mac",
+      pageDesc: "يتصل ⁦Rutta Bar - R1⁩ مباشرة بمنفذ USB-C في جهاز Mac. هيكل ألومنيوم مؤكسد بطول 32 مم، ميكروفونان Ø 0.40 مم، ومفتاح كتم مادي بدون بطارية.",
+      announce: "عرض الوصول المبكر للفرق · تحصل الفرق المؤهلة على وحدة ⁦Rutta Bar - R1⁩ أصلية مجاناً + خصم 40% لأول 3 أشهر",
+      nav: ["طريقة العمل", "على Mac", "الصوتيات", "التوافق", "المواصفات"],
+      view3d: "عرض 3D",
+      subtitle: "وصّله مباشرة بجانب جهاز Mac لمكالمات فريق واضحة، والتقاط حوار الطاولة، وكتم فوري بالمفتاح المادي.",
+      hwPrice: "$79",
+      hwUnit: "/ جهاز",
+      planEarly: "$7.20",
+      planUnit: "/ عضو / شهرياً",
+      planShortUnit: "/شهرياً",
+      planRegular: "$12",
+      earlyBadge: "خصم 40% · أول 3 أشهر",
+      finalBadge: "$7.20/شهرياً · أول 3 أشهر (خصم 40%)",
+      priceSub: "السعر القياسي $12 / عضو / شهرياً بعد الشهر الثالث · $0 مقدماً للتسجيل",
+      perkTitle: "مزايا الوصول المبكر للفرق",
+      perks: [
+        ["وحدة ⁦Rutta Bar - R1⁩ أصلية مجاناً", "تحصل الفرق المؤهلة المسجلة في قائمة الانتظار على وحدة R1 أصلية مجانية دون تكلفة."],
+        ["خصم 40% لأول 3 أشهر", "سعر الوصول المبكر لمساحة عمل الفريق $7.20 / عضو / شهرياً (بدلاً من $12) مع دعم إعداد فردي."]
+      ],
+      navEarly: "الوصول المبكر",
+      primaryCta: "التقديم للوصول المبكر للفرق",
+      stickyCta: "طلب الوصول المبكر",
+      buyNow: "فتح صفحة قائمة الانتظار المستقلة ↗",
+      finishHeading: "اختر لون الألومنيوم المؤكسد",
+      finishes: { silver: "فضي", sky: "أزرق سماوي", starlight: "نجمي", midnight: "ليلي" },
+      stagePills: ["بروز 5.5 مم", "ميكروفونان Ø 0.40 مم", "كتم مادي"],
+      bullets: [
+        ["تصميم مسطّح بطول 32 مم — يرافق Mac أينما ذهبت", "يُركّب مباشرة في منفذ USB-C بدون بطارية للشحن وبدون حامل مكتبي أو كابلات."],
+        ["بلا صدى وبلا روبوتات تقتحم اجتماعاتك", "يعمل تلقائياً كميكروفون USB أصلي في macOS مع Zoom وTeams وGoogle Meet وSlack وWebex."],
+        ["فتحتان مستقلتان Ø 0.40 مم لصوتك والغرفة", "فتحة أمامية وأخرى جانبية بمسافة 15.7 مم لالتقاط الصوت بوضوح مع عزل نقر لوحة المفاتيح."],
+        ["مفتاح انزلاقي ميكانيكي لكتم حقيقي", "يتنفس بالأخضر عند الجاهزية، ويضيء بالعنبري أثناء البث، ويُظهر علامة برتقالية بارزة عند الكتم."]
+      ],
+      compatCallout: "متوافق مع جميع أجهزة Mac المزودة بمنافذ USB-C وThunderbolt — MacBook Air وMacBook Pro وiMac وMac mini وMac Studio. يترك مساحة لـ MagSafe 3 وكابلات 12 مم القياسية.",
+      compatCalloutLink: "تحقق من التوافق ↓",
+      trust: [
+        ["وحدة R1 مجانية", "وحدة أصلية للفرق المؤهلة"],
+        ["خصم 40% · 3 أشهر", "$7.20 / عضو / شهرياً للوصول المبكر"],
+        ["$0 دفعة مقدمة", "تسجيل مجاني دون دفع مسبق"],
+        ["ضمان 18 شهراً", "دعم إعداد فردي للفرق"]
+      ],
+      heroFoot: "* انقر على أي صورة لمعاينة النسخة الأصلية بدقة 2400px وتكبير 2×، أو افتح النموذج ثلاثي الأبعاد التفاعلي.",
+      gallery: [
+        ["الواجهة الأمامية", "يتحاذى المفتاح الانزلاقي وعلامة R ومؤشر LED على محور مقبس USB-C إلى جانب فتحة الميكروفون الجانبية Ø 0.40 مم."],
+        ["الجهة الخلفية", "مقبس USB-C من الفولاذ المقاوم للصدأ في الطرف الخلفي ليمتد الهيكل بانسيابية للأمام."],
+        ["المنظر العلوي", "علامة R المحفورة ومؤشر LED يفصل بينهما 2.60 مم على محور المقبس."],
+        ["الجهة السفلية", "انحناء سفلي دقيق وانتقال سلس حول عنق موصل USB-C."],
+        ["تفاصيل المفتاح", "منزلق معدني دقيق بثلاث حزوز ملموسة للتحكم دون النظر."],
+        ["تفاصيل USB-C", "غلاف فولاذي متين بدون لحامات مع عازل داخلي ومشابك تثبيت جانبية."]
+      ],
+      mounted: [
+        ["مفتوح بالكامل", "مثبت بإحكام في منفذ USB-C الأيسر دون أي كابلات على المكتب."],
+        ["منظر علوي", "يمتد بمحاذاة هيكل Mac الألومنيوم ببروز جانبي لا يتجاوز 5.50 مم."],
+        ["جانب مفتوح", "خلوص مثالي بين مفصل الشاشة ومسند اليد وسطح المكتب والمنافذ المجاورة."],
+        ["جانب مغلق", "خط علوي مستوٍ بمحاذاة منافذ Thunderbolt وMagSafe 3 عند الإغلاق."],
+        ["زاوية مائلة", "بروز 5.50 مم وحواف مشطوفة متناغمة مع تصميم Mac."],
+        ["المنافذ المجاورة", "لقطة مقربة للمساحة المتبقية بجانب منافذ USB-C وMagSafe 3."]
+      ],
+      howTitle: "بدون إقران.\nوصّله وابدأ الحديث فوراً.",
+      howSteps: [
+        ["وصّله في منفذ USB-C بجهاز Mac", "يستمد طاقته مباشرة من MacBook أو iMac أو Mac mini أو Mac Studio — بلا بطارية وبلا بلوتوث."],
+        ["تحدث في أي تطبيق وازلق المفتاح للكتم", "يعمل فوراً في Zoom وMeet وTeams وSlack. اسحب المفتاح الجانبي للخلف لفصل الميكروفون مادياً في أي لحظة."],
+        ["افتح تطبيق Rutta على Mac عندما تحتاج للملاحظات", "بعد المكالمة أو نقاش الطاولة، يقوم تطبيق Rutta لـ macOS بتفريغ الصوت وتنظيم الخطوات التالية (خصم 40% لأول 3 أشهر)."]
+      ],
+      tinyTitle: "تصميم مسطّح 32 مم.\nيرافق جهاز Mac أينما ذهب.",
+      tinyLead: "مصنوع من الألومنيوم المؤكسد المصقول ليستقر بمحاذاة حافة جهاز Mac — ميكروفون الفريق الذي لا تنساه أبداً.",
+      statLen: "طول الهيكل",
+      statExt: "البروز الجانبي",
+      tinyPill: "سماكة 5.5 مم",
+      tinyPoints: [
+        ["مكتب مرتب بلا أسلاك", "هيكل ألومنيوم بأبعاد 32.0 × 5.4 × 5.5 مم يرافقك من المكتب إلى غرفة الاجتماعات."],
+        ["لا يحتاج للشحن أبداً", "الاستغناء عن البطارية جعل R1 فائق النحافة وجاهزاً للعمل فور التوصيل."],
+        ["مصمم لكل أجهزة Mac", "يناسب أجهزة MacBook المحمولة بقدر ما يناسب Mac mini وiMac وMac Studio المكتبية."]
+      ],
+      whyTitle: "مقارنة ⁦Rutta Bar - R1⁩ بالبدائل",
+      whySub: "لماذا يتفوق ميكروفون جانبي بطول 32 مم على الميكروفونات المكتبية ومسجلات الصوت وروبوتات الاجتماعات.",
+      cmpCols: ["", "⁦Rutta Bar - R1⁩", "ميكروفون مكتبي USB", "مسجل صوت مستقل", "روبوت اجتماعات"],
+      cmpTag: "توصيل جانبي USB-C",
+      cmpRows: [
+        ["المكتب والتنقل", "مسطّح (5.5 مم)، بلا كابلات", "حامل ضخم وسلك USB", "جهاز إضافي لحمله", "برنامج فقط"],
+        ["الطاقة", "من منفذ Mac مباشرة، بلا شحن", "عبر كابل USB", "بطارية تحتاج لشحن متكرر", "—"],
+        ["التحكم بالكتم", "مفتاح مادي + علامة برتقالية", "زر لمس أو أيقونة بالتطبيق", "لا يكتم مكالمة Mac", "نقر داخل النافذة فقط"],
+        ["نطاق الاستخدام", "مكالمات أونلاين + نقاش 2–4 أشخاص", "مكتب ثابت لشخص واحد", "تسجيل أوفلاين فقط (نقل يدوي)", "مكالمات أونلاين فقط (ظهور بوت)"],
+        ["السعر والمزايا", "$79 / جهاز + $12/شهرياً (خصم 40% 3 أشهر + وحدة مجانية للفرق المؤهلة)", "إدخال صوتي فقط", "سعر جهاز + اشتراك تفريغ سنوي", "اشتراك شهري دائم لكل عضو"]
+      ],
+      whereTitle: "شريط صغير واحد.\nللمكالمات والاجتماعات الثنائية والغرفة.",
+      scenes: [
+        ["المكالمات الفردية والاجتماعات", "الفتحة الأمامية موجهة نحوك مباشرة في Zoom وTeams وMeet مع تقليل ضجيج المفاتيح."],
+        ["مراجعات الطاولة لـ 2–4 أشخاص", "الفتحة الجانبية مع خط الأساس 15.7 مم تلتقط أصوات الزملاء حول الطاولة بوضوح."],
+        ["يبقي المنافذ المجاورة متاحة", "يمتد 6.00 مم فقط للخلف ليسمح باستخدام الشاحن والشاشات الخارجية في الوقت نفسه."]
+      ],
+      mountedHeading: "ألوان متناغمة مع جهاز Mac",
+      mountedColorLabel: "اللون المختار",
+      acousticsTitle: "اتجاهان، فتحتان مستقلتان بقطر Ø 0.40 مم.",
+      acousticsLead: "فتحة مركزية في الطرف الأمامي وأخرى في منتصف الوجه الخارجي (بمسافة 15.50 مم)، لتكوين خط أساس صوتي ثلاثي الأبعاد بطول 15.73 مم.",
+      statHole: "فتحات صوت مستقلة",
+      statBase: "خط الأساس الصوتي",
+      pinA: "فتحة أمامية (Ø 0.40 مم)",
+      pinB: "فتحة جانبية (15.50 مم من الطرف)",
+      hidePins: "إخفاء العلامات",
+      showPins: "إظهار العلامات",
+      muteTitle: "سحبة واحدة للكتم. مؤشر متزامن على وجهين.",
+      muteLead: "يعمل المفتاح الجانبي بتزامن تام مع المؤشر العلوي: أخضر متدرج للجاهزية، عنبري ثابت عند الإرسال، ومطفأ مع علامة برتقالية واضحة عند الكتم.",
+      modes: { ready: "جاهز", voice: "يرسل الصوت", off: "مكتوم" },
+      modeStatus: {
+        ready: "أخضر متدرج (~4 ثوانٍ) · المفتاح في وضع التشغيل، جاهز على Mac.",
+        voice: "عنبري ثابت · المفتاح نشط والصوت يُبث إلى جهاز Mac.",
+        off: "الضوء مطفأ · المفتاح في وضع الكتم مع علامة ميكانيكية برتقالية واضحة."
+      },
+      simNote: "محاكاة مرئية · الصفحة لا تلتقط الصوت",
+      stateCards: [
+        ["جاهز للعمل", "يستقر المفتاح للأمام بثلاث حزوز ملموسة، بينما يتنفس مؤشر LED الأخضر بهدوء كل 4 ثوانٍ."],
+        ["أثناء الإرسال", "يتحول إلى عنبري دافئ وثابت عند استقبال التطبيق للصوت، دون وميض مشتت."],
+        ["كتم مادي كامل", "السحب للخلف يفصل دائرة الصوت مادياً، ويطفئ الضوء، ويكشف علامة برتقالية عالية التباين."]
+      ],
+      dimTitle: "32 مم — هندسة دقيقة لخلوص المنافذ المجاورة.",
+      dimLead: "أبعاد 32.00 × 5.40 × 5.50 مم وبروز خلفي 6.00 مم فقط. اختر عرض القابس أدناه لمحاكاة المسافة مع منفذ MacBook المجاور.",
+      dimLeftTitle: "المساقط الهندسية (مم)",
+      dimLeftScale: "مقياس 1:1 للعلوي والجانبي",
+      dimLeftInfo: "علامة R والمؤشر ومسار المفتاح كلها على محور مقبس USB-C بعرض 8.25 مم؛ بروز 5.50 مم عن الهيكل (عمق كلي 12.18 مم).",
+      dimRightTitle: "محاكي خلوص المنفذ المجاور",
+      dimRightScale: "مرجع المسافة 13.08 مم بين المنفذين",
+      simCableLabel: "عرض غلاف الكابل",
+      simResult: (w, gap) => gap < 0
+        ? `قابس متماثل بعرض ${w} مم (${w / 2} مم لكل جانب) يتداخل مع ⁦Rutta Bar - R1⁩ بمقدار ${(-gap).toFixed(2)} مم.`
+        : gap < 0.5
+        ? `قابس متماثل بعرض ${w} مم يترك مسافة ${gap.toFixed(2)} مم — شبه ملاصق.`
+        : `قابس متماثل بعرض ${w} مم (${w / 2} مم لكل جانب) يترك خلوصاً قدره ${gap.toFixed(2)} مم.`,
+      svgLabels: {
+        top: "علوي", side: "جانبي", pitch: "المسافة 2.60", mounted: "تركيب جانبي",
+        openPort: "منفذ متاح", usedPort: "منفذ R1", palm: "الأمام →", shell: "رأس الكابل"
+      },
+      checkTitle: "تحقق قبل الطلب",
+      checkSub: "تأكد من توافق ⁦Rutta Bar - R1⁩ مع جهاز Mac وملحقاتك اليومية.",
+      checkCols: [
+        ["متوافق مع", [
+          "جميع أجهزة Mac بمنافذ USB-C وThunderbolt: MacBook Air وPro وiMac وMac mini وMac Studio",
+          "كابل الشحن المغناطيسي MagSafe 3 المجاور على MacBook Air وPro",
+          "كابلات Apple المضفرة وقوابس USB-C القياسية بعرض ≤ 12 مم جنباً إلى جنب",
+          "تشغيل فوري على macOS مع Zoom وTeams وMeet وSlack وWebex وFaceTime"
+        ]],
+        ["غير مناسب لـ", [
+          "موزعات USB-C العريضة (14–16 مم) المتصلة مباشرة في المنفذ المجاور (استخدم وصلة قصيرة)",
+          "الأغطية الصلبة السميكة التي تغور فتحة USB-C فيها بأكثر من 1.5 مم",
+          "التسجيل المستقل دون الاتصال بجهاز حاسوب"
+        ]],
+        ["معلومات مفيدة", [
+          "بلا بطارية داخلية — يعمل فورياً بالطاقة من منفذ USB-C في Mac",
+          "يحتفظ مفتاح الكتم المادي بوضعه حتى بعد فصل الجهاز وإعادة توصيله",
+          "تحصل الفرق المؤهلة على وحدة R1 مجانية + خصم 40% لأول 3 أشهر"
+        ]]
+      ],
+      specsTitle: "المواصفات التقنية",
+      specRows: [
+        ["الأبعاد", "32.00 × 5.40 × 5.50 مم (هيكل ألومنيوم)"],
+        ["البروز الجانبي", "5.50 مم للهيكل (5.53 مم عند قمة المفتاح)"],
+        ["العمق الكلي", "12.18 مم شاملاً مقبس USB-C بطول 6.65 مم"],
+        ["الميكروفونات", "ميكروفونان MEMS · فتحتان مستقلتان Ø 0.40 مم"],
+        ["خط الأساس الصوتي", "15.73 مم ثلاثي الأبعاد (أمامي + جانبي 15.50 مم)"],
+        ["الموصل", "مقبس USB-C من الفولاذ المقاوم للصدأ قطعة واحدة (8.25 × 2.40 مم)"],
+        ["الطاقة", "بدون بطارية — تغذية مباشرة عبر USB-C من Mac"],
+        ["التحكم والمؤشر", "منزلق كتم ميكانيكي 1.28 مم (علامة برتقالية) + مؤشر LED"],
+        ["التوافق", "جميع أجهزة Mac بمنافذ USB-C / Thunderbolt (Air وPro وiMac وmini وStudio)"]
+      ],
+      boxTitle: "محتويات العلبة",
+      boxItems: [
+        "ميكروفون ⁦Rutta Bar - R1⁩ USB-C × 1",
+        "غطاء سيليكون واقٍ لمنفذ USB-C × 1",
+        "حقيبة حمل من الألياف الدقيقة × 1",
+        "دليل البدء السريع وبطاقة إعداد فريق Rutta"
+      ],
+      faqTitle: "الأسئلة الشائعة",
+      faqs: [
+        ["مع أي أجهزة Mac يعمل ⁦Rutta Bar - R1⁩؟", "يعمل مع كل جهاز Mac مزود بمنفذ USB-C أو Thunderbolt — بما في ذلك MacBook Air وMacBook Pro وiMac وMac mini وMac Studio — دون الحاجة لأي تعريفات."],
+        ["هل يمكنني استخدام منفذ Thunderbolt المجاور وMagSafe 3 في الوقت نفسه؟", "نعم. يمتد ⁦Rutta Bar - R1⁩ بمقدار 6.00 مم فقط للخلف، فيبقى MagSafe 3 حراً تماماً وتقبل المنافذ المجاورة كابلات Apple والقوابس القياسية بعرض 12 مم (~1.08 مم خلوص)."],
+        ["هل مفتاح الكتم كتم مادي حقيقي؟", "نعم. سحب المفتاح للخلف يفصل مسار الصوت مادياً ويطفئ المؤشر العلوي ويظهر علامة برتقالية واضحة، ويحتفظ بوضعه حتى عند فصله."],
+        ["كيف يعمل التسعير وماذا يشمل الوصول المبكر؟", "سعر الجهاز $79 لكل وحدة (يعمل عبر USB-C بلا بطارية) بالإضافة إلى $12 لكل عضو/شهرياً لمساحة عمل Rutta. تحصل الفرق المؤهلة المسجلة في الوصول المبكر على وحدة R1 أصلية مجانية وخصم 40% لأول 3 أشهر ($7.20/عضو/شهرياً)."],
+        ["هل تتطابق الألوان الأربعة مع ألوان ألومنيوم Mac؟", "تمت معايرة الفضي والأزرق السماوي والنجمي والليلي بأكسدة وصقل رملي لتتناغم بسلاسة مع ألوان أجهزة Mac الحديثة."],
+        ["كيف نحصل على الوحدة المجانية وهل يلزم دفع مسبق؟", "لا يلزم أي دفع مسبق. أرسل بريدك المهني وحجم فريقك عبر نموذج الوصول المبكر وسيتواصل فريقنا معك فردياً لتأكيد الأهلية واللون المفضل وتغطية ضمان 18 شهراً."]
+      ],
+      finalTitle: "وصّله بجهاز Mac.\nمكالمات أوضح، كتم أسهل.",
+      finalExplore: "استكشف ثلاثي الأبعاد ←",
+      finalMeta: "وحدة مجانية للفرق المؤهلة · خصم 40% لأول 3 أشهر · $0 مقدماً",
+      stickyMeta: "وحدة مجانية للفرق المؤهلة · خصم 40% أول 3 أشهر",
+      bagTitle: "طلب الوصول المبكر للفرق",
+      bagItemSub: f => `اللون المفضل: ${f} · USB-C لأجهزة Mac`,
+      earlyPriceLine: "$79 / جهاز + $7.20 / عضو / شهرياً (أول 3 أشهر)",
+      bagShipOk: "✓ تحصل الفرق المؤهلة على وحدة ⁦Rutta Bar - R1⁩ مجانية + خصم 40% لأول 3 أشهر ($0 مقدماً)",
+      earlyEmailLabel: "البريد الإلكتروني للعمل",
+      earlyEmailPh: "name@company.com",
+      earlySizeLabel: "حجم الفريق",
+      earlyNoteLabel: "الفريق وسيناريو العمل الأساسي (اختياري)",
+      earlyNotePh: "مثال: مراجعات المنتج والتصميم، 8 أجهزة Mac",
+      bagCheckout: "إرسال طلب الوصول المبكر",
+      earlyExtLink: "فتح صفحة قائمة الانتظار الكاملة ↗",
+      earlyInvalidTitle: "يرجى إدخال بريد عمل إلكتروني صالح",
+      earlyInvalidBody: "نستخدم بريد العمل لتأكيد أهلية الجهاز المجاني وخصم الوصول المبكر.",
+      bagReadyTitle: email => `تم حفظ طلب الوصول المبكر (${email})`,
+      bagReadyBody: (fLabel, size) => `اللون المفضل: ${fLabel} · حجم الفريق: ${size}. سيتواصل فريقنا معك فردياً لتأكيد وحدتك المجانية من ⁦Rutta Bar - R1⁩ وخصم 40% لأول 3 أشهر.`,
+      lightAlbumProduct: f => `المعرض · ${f}`,
+      lightAlbumMounted: f => `على Mac · ${f}`,
+      zoomIn2x: "تكبير 2×",
+      zoomOut1x: "إعادة 1×",
+      modelSub: f => `⁦Rutta Bar - R1⁩ · ${f} · طاقة عبر USB-C`,
+      modelTitle: "نموذج ثلاثي الأبعاد تفاعلي",
+      modelLoading: "جارٍ تحميل النموذج ثلاثي الأبعاد…",
+      modelHint: "اسحب للتدوير · مرّر أو قرّب للتكبير",
+      modelViews: { home: "نظرة عامة", front: "جهة المفتاح", back: "مقبس USB-C", top: "منظر علوي" },
+      modelReset: "إعادة ضبط",
+      footAbout: "ميكروفون USB-C جانبي مصمم لأجهزة MacBook Air وMacBook Pro وiMac وMac mini وMac Studio.",
+      footCol1: "استكشف",
+      footCol1Links: ["نظرة عامة", "طريقة العمل", "ألوان متناغمة على Mac", "تجربة الكتم المادي"],
+      footCol2: "المواصفات والدعم",
+      footCol2Links: ["الأبعاد والخلوص", "فحص التوافق", "المواصفات التقنية", "الأسئلة الشائعة"],
+      footCol3: "المعايير",
+      footCol3Links: ["مواصفات منافذ Apple Mac", "معيار USB-IF Type-C"],
+      footNotes: [
+        "1. متوافق مع جميع أجهزة Mac بمنافذ USB-C وThunderbolt. تستخدم رسوم الخلوص الجانبي جهاز MacBook Air 13 بوصة (مسافة 13.08 مم بين المنفذين) كمرجع.",
+        "2. صور المنتج هي رسومات استوديو بدقة 2400px. تجارب المفتاح والمؤشر التفاعلية في هذه الصفحة لا تصل إلى الميكروفون مطلقاً."
+      ],
+      footCopy: "© ⁦Rutta Bar - R1⁩ · ميكروفون USB-C لأجهزة Mac",
+      footRight: "الوصول المبكر للفرق مفتوح · ضمان 18 شهراً للأجهزة"
     }
   };
 
   const ALIASES = {
     en: "en-US", "en-us": "en-US", us: "en-US",
-    "en-gb": "en-GB", uk: "en-GB", gb: "en-GB",
+    "en-gb": "en-US", uk: "en-US", gb: "en-US",
     de: "de-DE", "de-de": "de-DE", "de-at": "de-DE", "de-ch": "de-DE",
     fr: "fr-FR", "fr-fr": "fr-FR", "fr-ca": "fr-FR",
     es: "es-ES", "es-es": "es-ES", "es-mx": "es-ES",
     ja: "ja-JP", "ja-jp": "ja-JP", jp: "ja-JP",
     ko: "ko-KR", "ko-kr": "ko-KR", kr: "ko-KR",
     "zh-tw": "zh-TW", "zh-hk": "zh-TW", "zh-hant": "zh-TW", tw: "zh-TW", hk: "zh-TW",
-    zh: "zh-CN", "zh-cn": "zh-CN", "zh-hans": "zh-CN", cn: "zh-CN"
+    zh: "zh-CN", "zh-cn": "zh-CN", "zh-hans": "zh-CN", cn: "zh-CN",
+    ar: "ar", "ar-sa": "ar", "ar-ae": "ar", "ar-eg": "ar", "ar-qa": "ar", "ar-kw": "ar", "ar-bh": "ar", "ar-om": "ar", "ar-jo": "ar", "ar-lb": "ar", "ar-ma": "ar", arabic: "ar"
   };
 
   function normalize(raw) {
@@ -2390,6 +2634,7 @@ Clearer calls, simpler mute.</h2>
       current = code;
       saveRegion(code);
       document.documentElement.lang = REGIONS[code].htmlLang;
+      document.documentElement.dir = REGIONS[code].dir || "ltr";
       if (updateUrl && location.protocol.startsWith("http")) {
         const url = new URL(location.href);
         if (code === "en-US") url.searchParams.delete("lang");
@@ -2415,7 +2660,7 @@ Clearer calls, simpler mute.</h2>
     }
   };
 })();
-</script><script>window.RUTTA_VIEWER_URL="assets/viewer.js?v=v34";</script><script>(() => {
+</script><script>window.RUTTA_VIEWER_URL="assets/viewer.js?v=v35";</script><script>(() => {
   "use strict";
 
   const asset = window.RUTTA_ASSETS;
@@ -2492,13 +2737,15 @@ Clearer calls, simpler mute.</h2>
     langMenu.replaceChildren();
     footLangSelect.replaceChildren();
     Object.values(i18n.REGIONS).forEach(reg => {
+      const checked = reg.code === i18n.getRegionCode();
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "lang-opt";
       btn.setAttribute("role", "menuitemradio");
       btn.dataset.region = reg.code;
-      btn.setAttribute("aria-checked", String(reg.code === i18n.getRegionCode()));
-      btn.innerHTML = `<span>${reg.menuLabel}</span><i>${reg.code === i18n.getRegionCode() ? "✓" : ""}</i>`;
+      btn.setAttribute("aria-checked", String(checked));
+      const subHtml = reg.english ? `<span class="lang-en">${reg.english}</span>` : "";
+      btn.innerHTML = `<span class="lang-opt-text"><span class="lang-native"${reg.dir === "rtl" ? ' dir="rtl"' : ""}>${reg.native}</span>${subHtml}</span><svg class="lang-check" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5 8.2 14.2 15.8 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
       btn.addEventListener("click", () => {
         langMenu.hidden = true;
         langBtn.setAttribute("aria-expanded", "false");
@@ -2509,8 +2756,8 @@ Clearer calls, simpler mute.</h2>
 
       const opt = document.createElement("option");
       opt.value = reg.code;
-      opt.textContent = reg.menuLabel;
-      opt.selected = reg.code === i18n.getRegionCode();
+      opt.textContent = reg.english ? `${reg.native} · ${reg.english}` : reg.native;
+      opt.selected = checked;
       footLangSelect.append(opt);
     });
   }
@@ -3194,6 +3441,7 @@ Clearer calls, simpler mute.</h2>
   // Apply full page localization whenever region/language changes
   function applyLocale(code, reg, c) {
     document.documentElement.lang = reg.htmlLang;
+    document.documentElement.dir = reg.dir || "ltr";
     document.title = c.pageTitle;
     byId("metaDesc")?.setAttribute("content", c.pageDesc);
     byId("announceText").textContent = c.announce;
